@@ -109,14 +109,18 @@ const build=()=>{const top=best(),next=[];for(let k=0;k<3;k++)for(const r of top
  if(next.map(c=>c.url).join()===list.map(c=>c.url).join())return paint();
  const at=cur?next.findIndex(c=>c.url===cur.c.url):-1;list=next;if(nxt){nxt.f.remove();nxt=null}
  if(at>=0){i=at;paint()}else if(cur&&!run)paint();else show(0)};
-const load=async()=>{loadOff();const now=new Date(),tom=now.getHours()>=16,d=new Date(now);if(tom)d.setDate(d.getDate()+1);
- try{const q=k=>R.map(r=>r[k]).join(),a=await fetch(`https://api.open-meteo.com/v1/forecast?latitude=${q('la')}&longitude=${q('lo')}&elevation=${q('e')}&hourly=temperature_2m,precipitation,wind_gusts_10m,sunshine_duration&past_days=2&forecast_days=2&timezone=Europe%2FVienna`).then(r=>{if(!r.ok)throw 0;return r.json()});
+// Последната прогноза се чува, за страницата да се отвори веднаш и кога сервисот е бавен
+const use=(a,now)=>{loadOff();const tom=now.getHours()>=16,d=new Date(now);if(tom)d.setDate(d.getDate()+1);
   const old=when&&when.day===day(d)?best().map(r=>r.id):null,a0=tom?9:Math.min(14,Math.max(9,now.getHours()));
   // Центар што веќе е во топ 3 има 2 поени предност, за да не се менуваат при секоја ситница
   rank=R.map((r,k)=>score(r,a[k].hourly,day(d),a0)).sort((p,q)=>q.v+(old?.includes(q.id)?2:0)-p.v-(old?.includes(p.id)?2:0));
   when={d,day:day(d),tom,at:pad(now.getHours())+':'+pad(now.getMinutes())};state='ok';
-  const inn=old?best().filter(r=>!old.includes(r.id)):[];if(inn.length)chg={at:when.at,n:inn.map(r=>r.n).join(', ')};else if(!old)chg=null;build()}
- catch(e){state='err';paint();clearTimeout(retry);retry=setTimeout(load,60000)}};
+  const inn=old?best().filter(r=>!old.includes(r.id)):[];if(inn.length)chg={at:when.at,n:inn.map(r=>r.n).join(', ')};else if(!old)chg=null;build()};
+const load=async()=>{const c=new AbortController(),w=setTimeout(()=>c.abort(),30000);
+ try{const q=k=>R.map(r=>r[k]).join(),res=await fetch(`https://api.open-meteo.com/v1/forecast?latitude=${q('la')}&longitude=${q('lo')}&elevation=${q('e')}&hourly=temperature_2m,precipitation,wind_gusts_10m,sunshine_duration&past_days=2&forecast_days=2&timezone=Europe%2FVienna`,{signal:c.signal});if(!res.ok)throw 0;
+  const a=(await res.json()).map(({hourly:h})=>({hourly:{time:h.time,temperature_2m:h.temperature_2m,precipitation:h.precipitation,wind_gusts_10m:h.wind_gusts_10m,sunshine_duration:h.sunshine_duration}}));clearTimeout(w);
+  try{localStorage.setItem('prognoza',JSON.stringify({t:Date.now(),ids:R.map(r=>r.id).join(),a}))}catch(z){}use(a,new Date())}
+ catch(e){clearTimeout(w);clearTimeout(retry);retry=setTimeout(load,60000);if(when)return;state='err';paint()}};
 setInterval(()=>{if(!run||!list.length)return;left--;$('bar').style.width=100*(1-left/+$('sec').value)+'%';
  if(left===8&&!nxt&&list.length>1)nxt=frame(list[(i+1)%list.length]);if(left<=0)show(i+1)},1000);
 $('next').onclick=()=>show(i+1);$('prev').onclick=()=>show(i-1);$('sec').onchange=()=>left=+$('sec').value;
@@ -127,5 +131,7 @@ document.querySelector('aside').addEventListener('toggle',e=>{const o=e.target.d
 document.querySelector('aside').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
  if(b.dataset.c){const[id,k]=b.dataset.c.split(':');run=false;put(mk(R.find(r=>r.id===id),+k))}
  if(b.dataset.off){const d=b.dataset.off;off=off.includes(d)?off.filter(z=>z!==d):[...off,d];try{localStorage.setItem(key(),JSON.stringify(off))}catch(z){}rank.length?build():paint()}});
-paint();load();setInterval(load,600000);
+paint();
+try{const p=JSON.parse(localStorage.getItem('prognoza')),n=new Date();if(p&&Date.now()-p.t<108e5&&day(new Date(p.t))===day(n)&&p.ids===R.map(r=>r.id).join()){use(p.a,n);const t=new Date(p.t);when.at=pad(t.getHours())+':'+pad(t.getMinutes());paint()}}catch(e){}
+load();setInterval(load,600000);
 }</script></body></html>
