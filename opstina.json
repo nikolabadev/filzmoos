@@ -1,0 +1,315 @@
+{
+ "t": "2026-12-26T21:28Z",
+ "nastani": [
+  {
+   "n": "Stephanus Gottesdienst in der Pfarrkirche Filzmoos",
+   "u": "https://www.filzmoos.salzburg.at/Stephanus_Gottesdienst_in_der_Pfarrkirche_Filzmoos",
+   "od": "2026-12-26",
+   "do": "2026-12-26",
+   "h": "08:15",
+   "m": "Pfarrkirche Filzmoos"
+  },
+  {
+   "n": "Weihnachtsidylle in der Hofalm",
+   "u": "https://www.filzmoos.salzburg.at/Weihnachtsidylle_in_der_Hofalm_1",
+   "od": "",
+   "do": "2026-12-27",
+   "h": "",
+   "m": "Unterhof- und Oberhofalm"
+  },
+  {
+   "n": "Langlauf Workshop",
+   "u": "https://www.filzmoos.salzburg.at/Langlauf_Workshop",
+   "od": "2026-12-28",
+   "do": "2026-12-28",
+   "h": "14:15",
+   "m": "Langlaufloipe"
+  },
+  {
+   "n": "Hexenparty im Perchtenzelt",
+   "u": "https://www.filzmoos.salzburg.at/Hexenparty_im_Perchtenzelt_3",
+   "od": "2026-12-28",
+   "do": "2026-12-28",
+   "h": "20:00",
+   "m": "Hammerwiese"
+  },
+  {
+   "n": "Yoga in der Sonnenseite",
+   "u": "https://www.filzmoos.salzburg.at/Vinyasa_Yin_Yoga_in_der_Sonnenseite",
+   "od": "2026-12-29",
+   "do": "2026-12-29",
+   "h": "18:00",
+   "m": "Sonnenseite Filzmoos"
+  },
+  {
+   "n": "Filzmooser Perchtenlauf",
+   "u": "https://www.filzmoos.salzburg.at/Filzmooser_Perchtenlauf_2",
+   "od": "2026-12-29",
+   "do": "2026-12-29",
+   "h": "19:00",
+   "m": "Hammerfeld"
+  },
+  {
+   "n": "Jahresabschlussgottesdienst in der Kirche",
+   "u": "https://www.filzmoos.salzburg.at/Jahresabschlussgottesdienst_in_der_Kirche",
+   "od": "2026-12-31",
+   "do": "2026-12-31",
+   "h": "19:00",
+   "m": "Pfarrkirche"
+  },
+  {
+   "n": "Neujahrs Gottesdienst in der Pfarrkirche",
+   "u": "https://www.filzmoos.salzburg.at/Neujahrs_Gottesdienst_in_der_Pfarrkirche_1",
+   "od": "2027-01-01",
+   "do": "2027-01-01",
+   "h": "08:15 - 09:00",
+   "m": "Pfarrkirche"
+  },
+  {
+   "n": "Gottesdienst in der Pfarrkirche Filzmoos",
+   "u": "https://www.filzmoos.salzburg.at/Gottesdienst_in_der_Pfarrkirche_Filzmoos",
+   "od": "2027-01-03",
+   "do": "2027-01-03",
+   "h": "19:00 - 19:45",
+   "m": "Pfarrkirche Filzmoos"
+  },
+  {
+   "n": "Langlauf Workshop",
+   "u": "https://www.filzmoos.salzburg.at/Langlauf_Workshop",
+   "od": "2027-01-04",
+   "do": "2027-01-04",
+   "h": "14:15",
+   "m": "Langlaufloipe"
+  },
+  {
+   "n": "Yoga in der Sonnenseite",
+   "u": "https://www.filzmoos.salzburg.at/Vinyasa_Yin_Yoga_in_der_Sonnenseite",
+   "od": "2027-01-05",
+   "do": "2027-01-05",
+   "h": "18:00",
+   "m": "Sonnenseite Filzmoos"
+  },
+  {
+   "n": "Gottesdienst zu Hl. 3 Könige",
+   "u": "https://www.filzmoos.salzburg.at/Visitations_Gottesdienst",
+   "od": "2027-01-06",
+   "do": "2027-01-06",
+   "h": "08:15",
+   "m": "Pfarrkirche"
+  },
+  {
+   "n": "Langlauf Workshop",
+   "u": "https://www.filzmoos.salzburg.at/Langlauf_Workshop",
+   "od": "2027-01-11",
+   "do": "2027-01-11",
+   "h": "14:15",
+   "m": "Langlaufloipe"
+  },
+  {
+   "n": "Yoga in der Sonnenseite",
+   "u": "https://www.filzmoos.salzburg.at/Vinyasa_Yin_Yoga_in_der_Sonnenseite",
+   "od": "2027-01-12",
+   "do": "2027-01-12",
+   "h": "18:00",
+   "m": "Sonnenseite Filzmoos"
+  },
+  {
+   "n": "Vernissage BERGE IM LICHT",
+   "u": "https://www.filzmoos.salzburg.at/Vernissage_BERGE_IM_LICHT_1",
+   "od": "2027-01-13",
+   "do": "2027-01-13",
+   "h": "19:00",
+   "m": "Freizeitpark"
+  },
+  {
+   "n": "Fotoausstellung BERGE IM LICHT",
+   "u": "https://www.filzmoos.salzburg.at/Fotoausstellung_BERGE_IM_LICHT_2",
+   "od": "2027-01-14",
+   "do": "2027-01-14",
+   "h": "10:00 - 16:00",
+   "m": "Freizeitpark"
+  },
+  {
+   "n": "18. Hanneshof Ballon Trophy",
+   "u": "https://www.filzmoos.salzburg.at/18_Hanneshof_Ballon_Trophy_2",
+   "od": "2027-01-16",
+   "do": "2027-01-16",
+   "h": "09:00",
+   "m": "Hammerwiese"
+  },
+  {
+   "n": "Nacht der Ballone",
+   "u": "https://www.filzmoos.salzburg.at/Nacht_der_Ballone_1",
+   "od": "2027-01-16",
+   "do": "2027-01-16",
+   "h": "18:00",
+   "m": "Hammerwiese"
+  },
+  {
+   "n": "18. Hanneshof Ballon Trophy",
+   "u": "https://www.filzmoos.salzburg.at/18_Hanneshof_Ballon_Trophy_2",
+   "od": "2027-01-17",
+   "do": "2027-01-17",
+   "h": "09:00",
+   "m": "Hammerwiese"
+  },
+  {
+   "n": "18. Hanneshof Ballon Trophy",
+   "u": "https://www.filzmoos.salzburg.at/18_Hanneshof_Ballon_Trophy_2",
+   "od": "2027-01-18",
+   "do": "2027-01-18",
+   "h": "09:00",
+   "m": "Hammerwiese"
+  },
+  {
+   "n": "Langlauf Workshop",
+   "u": "https://www.filzmoos.salzburg.at/Langlauf_Workshop",
+   "od": "2027-01-18",
+   "do": "2027-01-18",
+   "h": "14:15",
+   "m": "Langlaufloipe"
+  },
+  {
+   "n": "18. Hanneshof Ballon Trophy",
+   "u": "https://www.filzmoos.salzburg.at/18_Hanneshof_Ballon_Trophy_2",
+   "od": "2027-01-19",
+   "do": "2027-01-19",
+   "h": "09:00",
+   "m": "Hammerwiese"
+  },
+  {
+   "n": "Yoga in der Sonnenseite",
+   "u": "https://www.filzmoos.salzburg.at/Vinyasa_Yin_Yoga_in_der_Sonnenseite",
+   "od": "2027-01-19",
+   "do": "2027-01-19",
+   "h": "18:00",
+   "m": "Sonnenseite Filzmoos"
+  },
+  {
+   "n": "18. Hanneshof Ballon Trophy",
+   "u": "https://www.filzmoos.salzburg.at/18_Hanneshof_Ballon_Trophy_2",
+   "od": "2027-01-20",
+   "do": "2027-01-20",
+   "h": "09:00",
+   "m": "Hammerwiese"
+  },
+  {
+   "n": "18. Hanneshof Ballon Trophy",
+   "u": "https://www.filzmoos.salzburg.at/18_Hanneshof_Ballon_Trophy_2",
+   "od": "2027-01-21",
+   "do": "2027-01-21",
+   "h": "09:00",
+   "m": "Hammerwiese"
+  },
+  {
+   "n": "Fotoausstellung BERGE IM LICHT",
+   "u": "https://www.filzmoos.salzburg.at/Fotoausstellung_BERGE_IM_LICHT_2",
+   "od": "2027-01-21",
+   "do": "2027-01-21",
+   "h": "10:00 - 16:00",
+   "m": "Freizeitpark"
+  },
+  {
+   "n": "18. Hanneshof Ballon Trophy",
+   "u": "https://www.filzmoos.salzburg.at/18_Hanneshof_Ballon_Trophy_2",
+   "od": "2027-01-22",
+   "do": "2027-01-22",
+   "h": "09:00",
+   "m": "Hammerwiese"
+  },
+  {
+   "n": "Skitour \"Rund um den Vollmond\"",
+   "u": "https://www.filzmoos.salzburg.at/Skitour_Rund_um_den_Vollmond_2",
+   "od": "2027-01-22",
+   "do": "2027-01-22",
+   "h": "17:00 - 23:00",
+   "m": "Papagenobahn"
+  },
+  {
+   "n": "48. Internationale Ballonwoche",
+   "u": "https://www.filzmoos.salzburg.at/48_Internationale_Ballonwoche_1",
+   "od": "2027-01-23",
+   "do": "2027-01-23",
+   "h": "08:30",
+   "m": "Hammerwiese"
+  },
+  {
+   "n": "18. Hanneshof Ballon Trophy",
+   "u": "https://www.filzmoos.salzburg.at/18_Hanneshof_Ballon_Trophy_2",
+   "od": "2027-01-23",
+   "do": "2027-01-23",
+   "h": "09:00",
+   "m": "Hammerwiese"
+  },
+  {
+   "n": "48. Internationale Ballonwoche",
+   "u": "https://www.filzmoos.salzburg.at/48_Internationale_Ballonwoche_1",
+   "od": "2027-01-24",
+   "do": "2027-01-24",
+   "h": "08:30",
+   "m": "Hammerwiese"
+  },
+  {
+   "n": "48. Internationale Ballonwoche",
+   "u": "https://www.filzmoos.salzburg.at/48_Internationale_Ballonwoche_1",
+   "od": "2027-01-25",
+   "do": "2027-01-25",
+   "h": "08:30",
+   "m": "Hammerwiese"
+  },
+  {
+   "n": "Langlauf Workshop",
+   "u": "https://www.filzmoos.salzburg.at/Langlauf_Workshop",
+   "od": "2027-01-25",
+   "do": "2027-01-25",
+   "h": "14:15",
+   "m": "Langlaufloipe"
+  },
+  {
+   "n": "48. Internationale Ballonwoche",
+   "u": "https://www.filzmoos.salzburg.at/48_Internationale_Ballonwoche_1",
+   "od": "2027-01-26",
+   "do": "2027-01-26",
+   "h": "08:30",
+   "m": "Hammerwiese"
+  },
+  {
+   "n": "Yoga in der Sonnenseite",
+   "u": "https://www.filzmoos.salzburg.at/Vinyasa_Yin_Yoga_in_der_Sonnenseite",
+   "od": "2027-01-26",
+   "do": "2027-01-26",
+   "h": "18:00",
+   "m": "Sonnenseite Filzmoos"
+  },
+  {
+   "n": "48. Internationale Ballonwoche",
+   "u": "https://www.filzmoos.salzburg.at/48_Internationale_Ballonwoche_1",
+   "od": "2027-01-27",
+   "do": "2027-01-27",
+   "h": "08:30",
+   "m": "Hammerwiese"
+  }
+ ],
+ "tabla": [
+  {
+   "n": "Kundmachung Voranschlag u. Haushaltsbeschluss 2027",
+   "u": "https://www.filzmoos.salzburg.at/Kundmachung_Voranschlag_u_Haushaltsbeschluss_2027"
+  },
+  {
+   "n": "Kommunalinvestitionsgesetz 2023 (KIG 2023) - Bericht über die Verwendung der Mittel",
+   "u": "https://www.filzmoos.salzburg.at/Kommunalinvestitionsgesetz_2023_KIG_2023_-_Bericht_ueber_die_Verwendung_der_Mittel_1"
+  },
+  {
+   "n": "Kundmachung Seniorenheimtarife ab 01.01.2027",
+   "u": "https://www.filzmoos.salzburg.at/Kundmachung_Seniorenheimtarife_ab_01_01_2027"
+  },
+  {
+   "n": "Kundmachung Tarife Seniorenheim Altenmarkt ab 01.08.2026",
+   "u": "https://www.filzmoos.salzburg.at/Kundmachung_Tarife_Seniorenheim_Altenmarkt_ab_01_08_2026_1"
+  },
+  {
+   "n": "Verordnung Parkraumbewirtschaftung ab 01.05.2026",
+   "u": "https://www.filzmoos.salzburg.at/Verordnung_Parkraumbewirtschaftung_ab_01_05_2026"
+  }
+ ]
+}
