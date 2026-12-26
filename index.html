@@ -23,29 +23,44 @@ summary::after{content:"";width:9px;height:9px;border:solid currentColor;border-
 .off summary strong{opacity:.55;text-decoration:line-through}.in{padding:0 0 12px}.in dl{display:grid;grid-template-columns:auto 1fr;gap:2px 14px;margin:0 0 8px;font-size:14px}.in dd{margin:0}
 .k{display:flex;flex-wrap:wrap;gap:6px}.k button{background:#1b4058;color:#f3f8fb;padding:0 12px;font-size:15px}.k .on{background:#ffd23f;color:#0b2233}.k .x{background:none;border:1px solid #6d8a9c;color:inherit}
 #ch{color:#ffd23f;font-size:14px}#ch:empty{display:none}#sec{background:#123248;padding:0 8px;margin:18px 0 10px}
-@media(max-width:800px){html,body{height:auto}body{display:block}#stage{height:46vh;position:sticky;top:0;z-index:5}aside{overflow:visible}.ctl{top:46vh}}
+#lbtn{display:flex;align-items:center;gap:6px;padding:0 8px 0 0;font-weight:600;text-align:left}#lbtn svg{width:20px;height:20px;fill:#ffd23f;flex:none}#lbtn span{overflow:hidden;text-overflow:ellipsis;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;line-height:1.2}#lang{flex:none}
+#lpan{background:#123248;border-radius:10px;padding:12px;margin:4px 0 8px}#lpan form{display:flex;gap:6px}#lm{font-size:14px;margin:6px 0}#lm:empty{display:none}#lpan .s{margin-top:10px}.hit{display:block;width:100%;text-align:left;padding:8px 4px;border-top:1px solid #1b4058;border-radius:0}#lpan .hit .s{margin:0}#lpan .k{margin-top:8px}
+input,.btn{font:inherit;color:inherit;min-height:44px;border-radius:8px;border:0;padding:0 12px;background:#1b4058}input{flex:1;width:100%;font-size:16px;background:#0b2233;border:1px solid #45687e}.btn{flex:none}
+#tabs{display:flex;gap:2px;margin:6px -4px 14px;border-bottom:1px solid #1b4058}#tabs button{flex:1 1 auto;font-size:15px;padding:0 5px;border-radius:0;color:#a9c3d3}#tabs [aria-pressed=true]{color:#fff;font-weight:700;box-shadow:inset 0 -3px #ffd23f}
+.tm{display:flex;align-items:center;gap:8px;margin:10px 0 14px}.tm button{background:#1b4058;padding:0 12px}.tm [aria-pressed=true]{background:#ffd23f;color:#0b2233;font-weight:700}
+.em{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}.em a{background:#123248;border-radius:10px;padding:8px;color:#f3f8fb;text-decoration:none;font-size:13px;line-height:1.25}.em b{display:block;font-size:24px;line-height:1.2}.em a:first-child{background:#c62f22}
+.note{margin:12px 0 0;line-height:1.4}.note strong{display:inline}.pl{border-top:1px solid #1b4058;padding:10px 0;font-size:14px}.pl strong{font-size:16px}.pl .k{margin-top:6px}.pl .k a{display:inline-flex;align-items:center;min-height:40px;padding:0 12px;border-radius:8px;background:#1b4058;color:#f3f8fb;text-decoration:none}.yes{color:#7fe0a0;font-weight:600}.nope{color:#ffb27a}
+#ok a:not(.em a,.k a){color:#8fd0f5}.ft{margin-top:20px}.tr{display:grid;gap:2px;padding:12px 0;border-top:1px solid #1b4058}.tr strong{font-size:18px}.first{background:#123248;border-radius:10px;padding:4px 14px 12px;margin:12px 0}.first .tr{border:0;padding-bottom:6px}.first .tr strong{font-size:28px;line-height:1.1}.first .tr>span:last-child{color:#ffd23f;font-weight:700}#ok ul{list-style:none;margin:0;padding:0}#ok li{padding:6px 0;border-top:1px solid #1b4058}#own{display:grid;gap:8px;margin-top:14px}#own select{background:#1b4058;padding:0 8px}
+@media(max-width:800px){.other #stage{display:none}html,body{height:auto}body{display:block}#stage{height:46vh;position:sticky;top:0;z-index:5}aside{overflow:visible}.ctl{top:46vh}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style></head><body>
 <main id="stage"><div id="bar"></div></main>
 <aside>
-<div class="head"><h1 id="t"></h1><div id="lang"><button data-l="mk">МК</button><button data-l="en">EN</button><button data-l="sk">SK</button></div></div>
+<div class="head"><button id="lbtn" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 5 7 13 7 13s7-8 7-13a7 7 0 0 0-7-7zm0 9.500A2.500 2.500 0 1 1 12 6.500a2.500 2.500 0 0 1 0 5z"/></svg><span></span></button><div id="lang"><button data-l="mk">МК</button><button data-l="en">EN</button><button data-l="sk">SK</button></div></div>
+<div id="lpan" hidden></div>
+<nav id="tabs"></nav>
+<section id="ski">
+<h1 id="t"></h1>
 <p class="s" id="u"></p><p id="ch"></p>
 <div class="ctl"><button id="prev"><svg viewBox="0 0 24 24"><path d="M15.5 4 7 12l8.500 8 1.500-1.700L10.200 12 17 5.700z"/></svg></button><button id="play"></button><button id="next"><svg viewBox="0 0 24 24"><path d="M8.500 4 17 12l-8.500 8L7 18.300 13.800 12 7 5.700z"/></svg></button><span id="cam"></span><button id="home" hidden></button><button id="fs"><svg viewBox="0 0 24 24"><path d="M4 4h6v2H6v4H4zM14 4h6v6h-2V6h-4zM4 14h2v4h4v2H4zM18 14h2v6h-6v-2h4z"/></svg></button></div>
 <div id="top"></div>
 <h2 id="ah"></h2><div id="all"></div>
 <select id="sec"><option>25</option><option selected>45</option><option>90</option></select>
 <p class="s" id="foot"></p>
+</section>
+<section id="ok" hidden></section>
 </aside>
+<script src="okolu.js"></script>
 <script>{
 const L={
 mk:{today:'Топ 3 за денес',tom:'Топ 3 за утре',load:'Ја вчитувам прогнозата…',err:'Прогнозата не се вчита. Пробувам пак за 1 минута.',upd:'проверено',prev:'Претходна камера',next:'Следна камера',pause:'Пауза',play:'Продолжи',fs:'Цел екран',sec:n=>`Менувај камера на ${n} сек.`,all:'Останати, по ред',top3:'Топ 3',closed:'Затворен денес',back:'Врати го',own:'посебна карта',shut:'затворен',km:'км',min:'мин',inn:'Сменето во',
-c:{rain:'дожд',soft:'мек снег',fresh:'нов снег',sun:'сонце',ok:'без дожд'},d:['Температура','Нов снег (48 ч)','Дожд','Сонце','Ветер','Пат од Filzmoos'],at:'на',m:'м',cm:'см',mm:'мм',h:'ч',to:'до',kmh:'км/ч',dry:'нема',
+c:{rain:'дожд',soft:'мек снег',fresh:'нов снег',sun:'сонце',ok:'без дожд'},d:['Температура','Нов снег (48 ч)','Дожд','Сонце','Ветер','Пат'],at:'на',m:'м',cm:'см',mm:'мм',h:'ч',to:'до',kmh:'км/ч',dry:'нема',
 days:['недела','понеделник','вторник','среда','четврток','петок','сабота'],foot:'Се проверува на 15 минути, според прогнозата за средината на планината до 16 ч. Не знае кои жичари работат ни каква е опасноста од лавини. Поблиските центри имаат мала предност. Топ 3 се бира само од поголемите центри на Ski amadé. Патот е без сообраќај. Извори: Open-Meteo, OSRM / OpenStreetMap, feratel, Panomax, Shuttleberg.'},
 en:{today:'Top 3 for today',tom:'Top 3 for tomorrow',load:'Loading the forecast…',err:'The forecast did not load. Trying again in 1 minute.',upd:'checked',prev:'Previous camera',next:'Next camera',pause:'Pause',play:'Resume',fs:'Full screen',sec:n=>`Change camera every ${n} sec`,all:'The rest, ranked',top3:'Top 3',closed:'Closed today',back:'Restore',own:'separate pass',shut:'closed',km:'km',min:'min',inn:'Changed at',
-c:{rain:'rain',soft:'soft snow',fresh:'new snow',sun:'sun',ok:'no rain'},d:['Temperature','New snow (48 h)','Rain','Sun','Wind','Drive from Filzmoos'],at:'at',m:'m',cm:'cm',mm:'mm',h:'h',to:'up to',kmh:'km/h',dry:'none',
+c:{rain:'rain',soft:'soft snow',fresh:'new snow',sun:'sun',ok:'no rain'},d:['Temperature','New snow (48 h)','Rain','Sun','Wind','Drive'],at:'at',m:'m',cm:'cm',mm:'mm',h:'h',to:'up to',kmh:'km/h',dry:'none',
 days:['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'],foot:'Checked every 15 minutes, using the mid-mountain forecast until 4 pm. It does not know which lifts are running or the avalanche danger. Closer resorts get a small advantage. The top 3 comes only from the larger Ski amadé resorts. Drives are without traffic. Sources: Open-Meteo, OSRM / OpenStreetMap, feratel, Panomax, Shuttleberg.'},
 sk:{today:'Top 3 na dnes',tom:'Top 3 na zajtra',load:'Načítavam predpoveď…',err:'Predpoveď sa nenačítala. Skúsim to znova o 1 minútu.',upd:'overené',prev:'Predchádzajúca kamera',next:'Ďalšia kamera',pause:'Pauza',play:'Pokračovať',fs:'Celá obrazovka',sec:n=>`Meniť kameru každých ${n} s`,all:'Ostatné, podľa poradia',top3:'Top 3',closed:'Dnes zatvorené',back:'Vrátiť',own:'samostatný skipas',shut:'zatvorené',km:'km',min:'min',inn:'Zmenené o',
-c:{rain:'dážď',soft:'mäkký sneh',fresh:'nový sneh',sun:'slnko',ok:'bez dažďa'},d:['Teplota','Nový sneh (48 h)','Dážď','Slnko','Vietor','Cesta z Filzmoosu'],at:'vo výške',m:'m',cm:'cm',mm:'mm',h:'h',to:'do',kmh:'km/h',dry:'nie je',
+c:{rain:'dážď',soft:'mäkký sneh',fresh:'nový sneh',sun:'slnko',ok:'bez dažďa'},d:['Teplota','Nový sneh (48 h)','Dážď','Slnko','Vietor','Cesta'],at:'vo výške',m:'m',cm:'cm',mm:'mm',h:'h',to:'do',kmh:'km/h',dry:'nie je',
 days:['nedeľa','pondelok','utorok','streda','štvrtok','piatok','sobota'],foot:'Overuje sa každých 15 minút podľa predpovede pre stred hory do 16:00. Nevie, ktoré lanovky premávajú, ani aké je lavínové nebezpečenstvo. Bližšie strediská majú malú výhodu. Top 3 sa vyberá len z väčších stredísk Ski amadé. Cesta je bez premávky. Zdroje: Open-Meteo, OSRM / OpenStreetMap, feratel, Panomax, Shuttleberg.'}};
 const F=(n,i)=>[n,'https://webtv.feratel.com/webtv/?design=v5&cam='+i+'&c27=1'],P=(n,h)=>[n+' 360°','https://'+h],S=(n,i)=>[n,'https://api.shuttleberg.com/api/v1/webcams/cam'+i+'.mp4'];
 // id, име, lat, lon, средна висина, км, мин (од центарот на Filzmoos, OSRM), камери, вид: s = мал центар, o = надвор од Ski amadé
@@ -69,12 +84,14 @@ const R=[
 ['dor','Dorfgastein – Großarl',47.22,13.14,1500,58,58,[F('Fulseck',5203),F('Kreuzkogel',5015),F('Harbach',5016)]],
 ['hko','Hochkönig',47.39,12.95,1500,41,42,[F('Aberg',5246),F('Kingscab',5262),F('Hochmais',5245)]],
 ['obe','Obertauern',47.25,13.555,1950,41,43,[F('Grünwaldkopf',5264),F('Hochalmkopf',5269),F('Zehnerkar',5251),F('Kirchbühel',5266)],'o']
-].map(([id,n,la,lo,e,km,min,cams,kind])=>({id,n,la,lo,e,km,min,cams,kind}));
+].map(([id,n,la,lo,e,km,min,cams,kind])=>({id,n,la,lo,e,km,min,km0:km,min0:min,cams,kind}));
+// Долни станици, за пат од друга локација
+const GO={zau:[47.2905,13.454],sno:[47.35343,13.38562],shu:[47.2944,13.399],rad:[47.3724,13.4667],fil:[47.43242,13.52133],ebe:[47.4016,13.4005],pla:[47.39264,13.69331],hwu:[47.37689,13.65429],hau:[47.40622,13.76663],rei:[47.37497,13.61367],fag:[47.3765,13.556],ram:[47.4105,13.62],gal:[47.4051,13.8638],sch:[47.16737,13.09837],gra:[47.112,13.143],spo:[47.06091,13.05863],dor:[47.24476,13.11042],hko:[47.38043,13.10928],obe:[47.2494,13.557]};
 const $=i=>document.getElementById(i),pad=n=>String(n).padStart(2,'0'),day=d=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
 const I={pause:'<svg viewBox="0 0 24 24"><path d="M6 4h4v16H6zM14 4h4v16h-4z"/></svg>',play:'<svg viewBox="0 0 24 24"><path d="M7 4v16l13-8z"/></svg>'};
 let lg='mk';try{const v=localStorage.getItem('jazik');if(L[v])lg=v}catch(e){}
 const x=k=>L[lg][k];
-let list=[],i=0,left=45,run=true,cur=null,nxt=null,off=[],rank=[],when=null,state='load',chg=null,retry=0,focus=null;const open=new Set();
+let list=[],i=0,left=45,run=true,cur=null,nxt=null,off=[],rank=[],when=null,state='load',chg=null,retry=0,focus=null,last=null,lseq=0;const open=new Set();
 const key=()=>'zatvoreni-'+day(new Date());
 const loadOff=()=>{off=day(new Date())==='2026-12-26'?['spo']:[];try{const v=localStorage.getItem(key());if(v)off=JSON.parse(v)}catch(e){}};
 const score=(r,h,d,a)=>{const s=h.time.indexOf(d+'T'+pad(a)+':00'),n=16-a;let rain=0,wet=0,fresh=0,t=0,g=0,sun=0;
@@ -115,7 +132,7 @@ const build=()=>{if(focus)return paint();const top=best(),next=[];for(let k=0;k<
  const at=cur?next.findIndex(c=>c.url===cur.c.url):-1;list=next;if(nxt){nxt.f.remove();nxt=null}
  if(at>=0){i=at;paint()}else if(cur&&!run)paint();else show(0)};
 // Последната прогноза се чува, за страницата да се отвори веднаш и кога сервисот е бавен
-const use=(a,now)=>{loadOff();const tom=now.getHours()>=16,d=new Date(now);if(tom)d.setDate(d.getDate()+1);
+const use=(a,now)=>{last=a;loadOff();const tom=now.getHours()>=16,d=new Date(now);if(tom)d.setDate(d.getDate()+1);
   const old=when&&when.day===day(d)?best().map(r=>r.id):null,a0=tom?9:Math.min(14,Math.max(9,now.getHours()));
   rank=R.map((r,k)=>score(r,a[k].hourly,day(d),a0)).sort((p,q)=>q.v-p.v);
   when={d,day:day(d),tom,at:pad(now.getHours())+':'+pad(now.getMinutes())};state='ok';
@@ -129,7 +146,7 @@ setInterval(()=>{if(!run||!list.length)return;left--;$('bar').style.width=100*(1
  if(left===8&&!nxt&&list.length>1)nxt=frame(list[(i+1)%list.length]);if(left<=0)show(i+1)},1000);
 $('next').onclick=()=>show(i+1);$('prev').onclick=()=>show(i-1);$('sec').onchange=()=>left=+$('sec').value;
 $('play').onclick=()=>{run=!run;if(run&&cur&&!list.some(c=>c.url===cur.c.url))show(i);else paint()};
-$('lang').onclick=e=>{const l=e.target.dataset.l;if(!l)return;lg=l;try{localStorage.setItem('jazik',l)}catch(z){}paint()};
+$('lang').onclick=e=>{const l=e.target.dataset.l;if(!l)return;lg=l;try{localStorage.setItem('jazik',l)}catch(z){}Okolu.lang(l);paint()};
 $('fs').onclick=()=>{const D=document,E=D.documentElement;if(D.fullscreenElement||D.webkitFullscreenElement)(D.exitFullscreen||D.webkitExitFullscreen).call(D);else(E.requestFullscreen||E.webkitRequestFullscreen)?.call(E)};
 $('home').onclick=()=>go(null);
 document.querySelector('aside').addEventListener('click',e=>{const m=e.target.closest('summary');
@@ -137,6 +154,10 @@ document.querySelector('aside').addEventListener('click',e=>{const m=e.target.cl
  const b=e.target.closest('button');if(!b)return;
  if(b.dataset.c){const[id,k]=b.dataset.c.split(':');if(focus!==id)go(id);run=false;show(+k)}
  if(b.dataset.off){const d=b.dataset.off;off=off.includes(d)?off.filter(z=>z!==d):[...off,d];try{localStorage.setItem(key(),JSON.stringify(off))}catch(z){}rank.length?build():paint()}});
+// Нова локација: патот до секој центар се пресметува одново, па и редоследот
+const moved=async()=>{const my=++lseq,d=Okolu.isDef()?R.map(r=>({km:r.km0,min:r.min0})):await Okolu.drive(R.map(r=>({lat:GO[r.id][0],lon:GO[r.id][1]})));if(my!==lseq)return;
+ R.forEach((r,k)=>{r.km=Math.round(d[k].km);r.min=Math.round(d[k].min)});if(last){when=null;use(last,new Date())}else paint()};
+Okolu.init({lang:lg,onLoc:moved,onTab:()=>{}});
 paint();
 try{const p=JSON.parse(localStorage.getItem('prognoza')),n=new Date();if(p&&Date.now()-p.t<108e5&&day(new Date(p.t))===day(n)&&p.ids===R.map(r=>r.id).join()){use(p.a,n);const t=new Date(p.t);when.at=pad(t.getHours())+':'+pad(t.getMinutes());paint()}}catch(e){}
 load();setInterval(load,900000);

@@ -1,0 +1,145 @@
+// Локација, доктор, продавници и ѓубре. Работи во прелистувачот; локацијата се чува само на уредот.
+const Okolu=(()=>{
+const pad=n=>String(n).padStart(2,'0'),DAY=864e5;
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const iso=d=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
+const day0=d=>new Date(d.getFullYear(),d.getMonth(),d.getDate()),plus=(d,n)=>new Date(d.getFullYear(),d.getMonth(),d.getDate()+n);
+// Австриски празници
+const easter=y=>{const a=y%19,b=y/100|0,c=y%100,d=b>>2,e=b%4,g=(8*b+13)/25|0,h=(19*a+b-d-g+15)%30,i=c>>2,k=c%4,l=(32+2*e+2*i-h-k)%7,m=(a+11*h+19*l)/433|0,mo=(h+l-7*m+90)/25|0;return new Date(y,mo-1,(h+l-7*m+33*mo+19)%32)};
+const holiday=d=>{if(['01-01','01-06','05-01','08-15','10-26','11-01','12-08','12-25','12-26'].includes(iso(d).slice(5)))return true;const e=easter(d.getFullYear());return[1,39,50,60].some(n=>iso(plus(e,n))===iso(d))};
+// opening_hours од OpenStreetMap: денови, часови, PH, off, 24/7. Сè друго враќа null.
+const DN=['Su','Mo','Tu','We','Th','Fr','Sa'];
+const parse=s=>{if(!s)return null;s=s.trim();if(/^24\/7$/.test(s))return{all:true};
+ const w={},src={};
+ for(const rule of s.split(';')){if(!rule.trim())continue;
+  const re=/((?:(?:Mo|Tu|We|Th|Fr|Sa|Su|PH)(?:\s*-\s*(?:Mo|Tu|We|Th|Fr|Sa|Su))?[\s,:]*)*)(off|closed|(?:\d{1,2}:\d{2}\s*-\s*\d{1,2}:\d{2}[\s,]*)+)/g;
+  let m,last=0;const fresh=new Set();
+  while((m=re.exec(rule))){if(/[^\s,]/.test(rule.slice(last,m.index)))return null;last=re.lastIndex;
+   let ds=[];for(const p of m[1].match(/(Mo|Tu|We|Th|Fr|Sa|Su|PH)(\s*-\s*(Mo|Tu|We|Th|Fr|Sa|Su))?/g)||[]){const[a,b]=p.split('-').map(z=>z.trim());if(!b)ds.push(a);else for(let k=DN.indexOf(a);;k=(k+1)%7){ds.push(DN[k]);if(DN[k]===b)break}}
+   if(!ds.length)ds=[...DN];
+   const off=/off|closed/.test(m[2]),t=off?[]:[...m[2].matchAll(/(\d{1,2}):(\d{2})\s*-\s*(\d{1,2}):(\d{2})/g)].map(q=>{const a=+q[1]*60+ +q[2];let b=+q[3]*60+ +q[4];if(b<=a)b+=1440;return[a,b]}),id=ds.join();
+   for(const d of ds){if(off)w[d]=[];else if(w[d]&&(fresh.has(d)||src[d]===id))w[d]=w[d].concat(t);else w[d]=t;src[d]=id;fresh.add(d)}}
+  if(!last||/[^\s,]/.test(rule.slice(last)))return null}
+ return{w}};
+// Интервали за еден ден; продавници без правило за празник се сметаат за затворени на празник
+const spans=(h,d,kind)=>{if(h.all)return[[0,1440]];const ph=holiday(d);if(ph&&h.w.PH)return h.w.PH;if(ph&&kind!=='fuel')return[];return h.w[DN[d.getDay()]]||[]};
+const status=(h,t,kind)=>{if(!h)return{s:'?'};if(h.all)return{s:'open',all:true};
+ const base=day0(t),at=(d,m)=>new Date(d.getFullYear(),d.getMonth(),d.getDate(),0,m);const L=[];
+ for(let n=-1;n<8;n++){const d=plus(base,n);for(const[a,b]of spans(h,d,kind))L.push([at(d,a),at(d,b)])}
+ L.sort((p,q)=>p[0]-q[0]);const M=[];for(const[a,b]of L){const z=M[M.length-1];if(z&&a<=z[1])z[1]=new Date(Math.max(z[1],b));else M.push([a,b])}
+ const now=M.find(([a,b])=>a<=t&&t<b);if(now)return{s:'open',till:now[1]};const nx=M.find(([a])=>a>t);
+ return{s:'closed',from:nx?.[0],hol:holiday(t)&&!h.w.PH&&kind!=='fuel'}};
+// Дежурство на матични доктори, покраина Salzburg (notdienst141.at)
+const duty=t=>{const f=d=>{const w=d.getDay();return holiday(d)||w===0||w===6?7:w===5?17:19},h=t.getHours()+t.getMinutes()/60;
+ if(h>=f(t)&&h<23)return{on:true};if(h>=23||h<7)return{night:true};return{from:f(t)}};
+// Müllabfuhrplan на општина Filzmoos, 2027 (и крајот на 2026)
+const Y=(y,s)=>s.split(' ').map(z=>{const[d,m]=z.split('.');return`${y}-${pad(m)}-${pad(d)}`});
+const PLAN={rest:Y(2027,'2.1 15.1 29.1 12.2 26.2 12.3 26.3 9.4 23.4 8.5 21.5 4.6 18.6 2.7 16.7 30.7 13.8 27.8 10.9 24.9 8.10 22.10 5.11 19.11 3.12 17.12 31.12'),
+ bio:Y(2026,'30.12').concat(Y(2027,'13.1 27.1 10.2 24.2 10.3 24.3 7.4 21.4 5.5 19.5 2.6 9.6 16.6 23.6 30.6 7.7 14.7 21.7 28.7 4.8 11.8 18.8 25.8 8.9 22.9 6.10 20.10 3.11 17.11 1.12 15.12 29.12')),
+ yellow:Y(2027,'22.1 19.2 19.3 16.4 14.5 11.6 9.7 6.8 3.9 1.10 29.10 26.11 24.12')};
+if(typeof document==='undefined')return{parse,status,holiday,duty,PLAN,iso};
+
+const L={
+mk:{tabs:['Скијање','Доктор','Продавници','Ѓубре'],days:['недела','понеделник','вторник','среда','четврток','петок','сабота'],loc:'Локација',addr:'Адреса или место',find:'Најди',gps:'Мојата локација',def:'Врати на Filzmoos',priv:'Локацијата се чува само на овој уред. За пребарување и патишта се праќа до Photon, OSRM и OpenStreetMap.',nores:'Не најдов таква адреса.',gpserr:'Не добив локација. Дозволи пристап до локација или внеси адреса.',wait:'Барам…',now:'Сега',when:'Кога',
+ open:'Отворено',till:'до',closed:'Затворено',opens:'отвора',unk:'Работно време непознато',hol:'празник',allday:'24 часа',today:'денес',tom:'утре',min:'мин',km:'км',route:'Пат',call:'Јави се',err:'Податоците не се вчитаа.',retry:'Пробај пак',osm:'Работните часови се од OpenStreetMap и може да се застарени. На празник провери пред да тргнеш.',none:'Нема ништо во близина.',
+ doc:'Доктори',hosp:'Болници',ph:'Аптеки',e144:'Опасност по живот',e141:'Дежурен доктор',e1450:'Здравствен совет',on:'Дежурен доктор има сега, до 23:00.',on2:'Прво јави се на 141. Таму ќе ти кажат кој доктор е дежурен најблиску.',night:'Навечер од 23:00 до 07:00 дежурството е само телефонски, на 141.',from:h=>`Дежурството почнува во ${h}:00. Дотогаш оди кај отворен доктор.`,other:'Часовите за дежурен доктор се различни по покраина. Јави се на 141 или 1450.',abroad:'За итен случај јави се на 112. Дежурните доктори ги знаеме само за Австрија.',phduty:'Дежурна аптека: јави се на 1455',
+ shops:'Маркети',fuel:'Бензински',allshut:'Маркетите се затворени. Отворени бензински:',nofuel:'Не најдов бензинска со потврдено работно време.',
+ rest:'Restmüll',bio:'Biomüll',yellow:'Gelber Sack',out:'Изнеси ја кантата најдоцна до 05:00 на тој ден.',next:'Следни термини',ind:n=>n===0?'денес':n===1?'утре':`за ${n} дена`,src:'Официјален календар на Filzmoos',nodate:'Нема внесени термини. Провери на официјалниот календар.',own:c=>`За ${c} немам календар. Внеси го следниот датум за Restmüll и ќе ги пресметам другите.`,date:'Следен датум',every:'На колку недели',save:'Зачувај',look:'Побарај го календарот',yours:'Според датумот што го внесе. Околу празници терминот може да се помести.'},
+en:{tabs:['Skiing','Doctor','Shops','Waste'],days:['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'],loc:'Location',addr:'Address or place',find:'Find',gps:'My location',def:'Back to Filzmoos',priv:'Your location is kept only on this device. Searches and routes are sent to Photon, OSRM and OpenStreetMap.',nores:'No such address found.',gpserr:'Could not get your location. Allow location access or enter an address.',wait:'Searching…',now:'Now',when:'When',
+ open:'Open',till:'until',closed:'Closed',opens:'opens',unk:'Opening hours unknown',hol:'public holiday',allday:'24 hours',today:'today',tom:'tomorrow',min:'min',km:'km',route:'Route',call:'Call',err:'The data did not load.',retry:'Try again',osm:'Opening hours come from OpenStreetMap and may be out of date. On public holidays, check before you go.',none:'Nothing nearby.',
+ doc:'Doctors',hosp:'Hospitals',ph:'Pharmacies',e144:'Life-threatening',e141:'Doctor on duty',e1450:'Health advice',on:'A doctor is on duty now, until 23:00.',on2:'Call 141 first. They tell you which doctor on duty is nearest.',night:'From 23:00 to 07:00 the duty service is by phone only, on 141.',from:h=>`The duty service starts at ${h}:00. Until then, see an open practice.`,other:'Duty hours differ by province. Call 141 or 1450.',abroad:'In an emergency call 112. Duty doctors are only covered for Austria.',phduty:'Pharmacy on duty: call 1455',
+ shops:'Supermarkets',fuel:'Petrol stations',allshut:'Supermarkets are closed. Open petrol stations:',nofuel:'No petrol station with confirmed hours found.',
+ rest:'Residual waste (Restmüll)',bio:'Organic waste (Biomüll)',yellow:'Yellow bag (Gelber Sack)',out:'Put the bin out by 05:00 on that day.',next:'Next dates',ind:n=>n===0?'today':n===1?'tomorrow':`in ${n} days`,src:'Official Filzmoos calendar',nodate:'No dates stored. Check the official calendar.',own:c=>`No calendar for ${c}. Enter the next Restmüll date and the rest will be worked out.`,date:'Next date',every:'Every how many weeks',save:'Save',look:'Search for the calendar',yours:'Based on the date you entered. Around public holidays it may move.'},
+sk:{tabs:['Lyžovanie','Lekár','Obchody','Odpad'],days:['nedeľa','pondelok','utorok','streda','štvrtok','piatok','sobota'],loc:'Poloha',addr:'Adresa alebo miesto',find:'Hľadať',gps:'Moja poloha',def:'Späť na Filzmoos',priv:'Poloha sa ukladá len v tomto zariadení. Na vyhľadávanie a trasy sa posiela do služieb Photon, OSRM a OpenStreetMap.',nores:'Takú adresu som nenašiel.',gpserr:'Polohu sa nepodarilo zistiť. Povoľte prístup k polohe alebo zadajte adresu.',wait:'Hľadám…',now:'Teraz',when:'Kedy',
+ open:'Otvorené',till:'do',closed:'Zatvorené',opens:'otvára',unk:'Otváracie hodiny neznáme',hol:'sviatok',allday:'24 hodín',today:'dnes',tom:'zajtra',min:'min',km:'km',route:'Trasa',call:'Zavolať',err:'Údaje sa nenačítali.',retry:'Skúsiť znova',osm:'Otváracie hodiny sú z OpenStreetMap a môžu byť zastarané. Cez sviatky si ich vopred overte.',none:'V blízkosti nič nie je.',
+ doc:'Lekári',hosp:'Nemocnice',ph:'Lekárne',e144:'Ohrozenie života',e141:'Lekár v službe',e1450:'Zdravotná poradňa',on:'Lekár má teraz službu, do 23:00.',on2:'Najprv zavolajte na 141. Povedia vám, ktorý lekár v službe je najbližšie.',night:'Od 23:00 do 07:00 je služba len telefonická, na čísle 141.',from:h=>`Služba začína o ${h}:00. Dovtedy choďte k otvorenému lekárovi.`,other:'Hodiny služby sa líšia podľa spolkovej krajiny. Zavolajte 141 alebo 1450.',abroad:'V núdzi volajte 112. Lekárov v službe poznáme len pre Rakúsko.',phduty:'Lekáreň v službe: zavolajte 1455',
+ shops:'Supermarkety',fuel:'Čerpacie stanice',allshut:'Supermarkety sú zatvorené. Otvorené čerpacie stanice:',nofuel:'Nenašla sa čerpacia stanica s potvrdenými hodinami.',
+ rest:'Zmesový odpad (Restmüll)',bio:'Bioodpad (Biomüll)',yellow:'Žlté vrece (Gelber Sack)',out:'Nádobu vyložte najneskôr do 05:00 v daný deň.',next:'Ďalšie termíny',ind:n=>n===0?'dnes':n===1?'zajtra':n<5?`o ${n} dni`:`o ${n} dní`,src:'Oficiálny kalendár Filzmoos',nodate:'Nie sú uložené termíny. Pozrite oficiálny kalendár.',own:c=>`Pre ${c} nemám kalendár. Zadajte najbližší termín Restmüllu a ďalšie sa dopočítajú.`,date:'Najbližší termín',every:'Každých koľko týždňov',save:'Uložiť',look:'Vyhľadať kalendár',yours:'Podľa zadaného dátumu. Okolo sviatkov sa termín môže posunúť.'}};
+const DEF={lat:47.434,lon:13.5225,label:'Filzmoos',city:'Filzmoos',zip:'5532',state:'Salzburg',cc:'AT'};
+const get=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))??d}catch(e){return d}},put=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
+let lg='mk',tab=0,loc=get('lokacija',DEF),t=null,poi=null,pst='',msg='',res=[],panel=false,onLoc=()=>{},onTab=()=>{},seq=0;
+if(!(Number.isFinite(loc?.lat)&&Number.isFinite(loc?.lon)))loc=DEF;
+const $=i=>document.getElementById(i),x=k=>L[lg][k],when=()=>t||new Date();
+const J=async(u,o={},ms=20000)=>{const c=new AbortController(),w=setTimeout(()=>c.abort(),ms);try{const r=await fetch(u,{...o,signal:c.signal});if(!r.ok)throw Error(r.status);return await r.json()}finally{clearTimeout(w)}};
+const crow=(a,b)=>{const k=Math.PI/180,q=(b.lon-a.lon)*k*Math.cos((a.lat+b.lat)/2*k),p=(b.lat-a.lat)*k;return Math.hypot(p,q)*6371};
+// Пат со автомобил; ако OSRM не одговори, проценка од воздушно растојание
+const drive=async pts=>{const est=p=>{const k=crow(loc,p)*1.4;return{km:k,min:k/.75,est:true}};if(!pts.length)return[];
+ try{const j=await J('https://router.project-osrm.org/table/v1/driving/'+[loc,...pts].map(p=>p.lon.toFixed(5)+','+p.lat.toFixed(5)).join(';')+'?sources=0&annotations=duration,distance');
+  return pts.map((p,i)=>j.durations[0][i+1]==null?est(p):{km:j.distances[0][i+1]/1000,min:j.durations[0][i+1]/60})}catch(e){return pts.map(est)}};
+const place=f=>{const p=f.properties,c=f.geometry.coordinates,road=[p.street||(!p.city&&p.name)||p.name,p.housenumber].filter(Boolean).join(' ');return{lat:c[1],lon:c[0],label:[...new Set([road,p.city||p.name].filter(Boolean))].join(', '),city:p.city||p.name||'',zip:p.postcode||'',state:p.state||'',cc:p.countrycode||''}};
+const setLoc=l=>{loc=l;put('lokacija',l);panel=false;res=[];msg='';poi=null;pst='';paint();onLoc(loc);if(tab===1||tab===2)load()};
+
+// Рачно проверени места што во OpenStreetMap недостигаат или немаат часови
+const FIX=[{k:'shop',n:'MPREIS',lat:47.43249,lon:13.52306,h:'Mo-Fr 07:30-19:00; Sa 07:30-18:00; Su 09:00-13:00',tel:'+43 50 321928752'},
+ {k:'doc',n:'Dr. Florian Zimmermann',lat:47.4335,lon:13.51852,h:'Mo 07:30-11:30; Tu 09:00-11:30,13:30-16:00; We 07:30-11:30; Th 16:00-19:00; Fr 07:30-11:30',tel:'+43 6453 8577'}];
+const query=async r=>{const a=`(around:${r},${loc.lat.toFixed(4)},${loc.lon.toFixed(4)})`,q=`[out:json][timeout:25];(nwr${a}[shop~"^(supermarket|convenience)$"];nwr${a}[amenity~"^(doctors|clinic|hospital|pharmacy|fuel)$"];);out center tags;`;
+ const el=(await J('https://overpass-api.de/api/interpreter',{method:'POST',body:new URLSearchParams({data:q})},35000)).elements,out=[];
+ for(const e of el){const g=e.tags||{},k=g.shop?'shop':{doctors:'doc',clinic:'doc',hospital:'hosp',pharmacy:'ph',fuel:'fuel'}[g.amenity],lat=e.lat??e.center?.lat,lon=e.lon??e.center?.lon,n=g.name||g.brand||g.operator;
+  if(!k||lat==null||(!n&&k!=='fuel'))continue;const sp=g['healthcare:speciality'];if(k==='doc'&&sp&&!/general/.test(sp))continue;
+  out.push({k,n:n||L.en.fuel,lat,lon,h:g.opening_hours||'',tel:g.phone||g['contact:phone']||'',conv:g.shop==='convenience'})}
+ return out};
+const load=async()=>{const my=++seq,ck='okolu:'+loc.lat.toFixed(3)+','+loc.lon.toFixed(3),c=get(ck,null);if(c&&Date.now()-c.t<DAY){poi=c.p;pst='';return paint()}
+ pst='wait';paint();
+ try{let p=await query(5000);const few=k=>p.filter(z=>z.k===k).length<3;if(few('shop')||few('doc')||few('ph')||few('fuel')||!p.some(z=>z.k==='hosp'))p=await query(25000);
+  for(const f of FIX)if(crow(loc,f)<30){const i=p.findIndex(z=>z.k===f.k&&crow(z,f)<.3&&(f.k!=='shop'||z.n===f.n));i<0?p.push({...f}):p[i]={...p[i],...f}}
+  p.forEach(z=>z.c=crow(loc,z));p.sort((a,b)=>a.c-b.c);const uniq=[];for(const z of p)if(!uniq.some(u=>u.k===z.k&&crow(u,z)<.12&&(u.n===z.n||z.k==='hosp')))uniq.push(z);
+  p=['shop','doc','hosp','ph','fuel'].flatMap(k=>uniq.filter(z=>z.k===k).slice(0,k==='hosp'?4:18));
+  const d=await drive(p);p.forEach((z,i)=>Object.assign(z,d[i]));p.sort((a,b)=>a.min-b.min);if(my!==seq)return;
+  poi=p;pst='';if(!d.some(z=>z.est))put(ck,{t:Date.now(),p})}
+ catch(e){if(my!==seq)return;if(c){poi=c.p;pst=''}else pst='err'}paint()};
+
+const hm=d=>pad(d.getHours())+':'+pad(d.getMinutes()),dd=d=>d.getDate()+'.'+(d.getMonth()+1)+'.';
+const rel=(d,b)=>{const n=Math.round((day0(d)-day0(b))/DAY);return n===0?'':n===1?x('tom')+' ':x('days')[d.getDay()]+' '};
+
+const line=(z,s)=>s.s==='?'?(z.k==='hosp'?'<span></span>':`<span class="s">${x('unk')}</span>`):s.s==='open'?`<span class="yes">${x('open')}${s.all?' · '+x('allday'):` ${x('till')} ${rel(s.till,when())}${hm(s.till)}`}</span>`:`<span class="nope">${x('closed')}${s.hol?' · '+x('hol'):''}${s.from?` · ${x('opens')} ${rel(s.from,when())}${hm(s.from)}`:''}</span>`;
+const row=({z,s})=>{const tel=z.tel.split(/[;,]/)[0].replace(/[^\d+]/g,'');return`<div class="pl"><div><strong>${esc(z.n)}</strong>${line(z,s)}<span class="s">${z.k==='hosp'&&s.s==='?'?'':' · '}${z.est?'~':''}${Math.max(1,Math.round(z.min))} ${x('min')} · ${z.km<10?z.km.toFixed(1):Math.round(z.km)} ${x('km')}</span></div><div class="k">${tel?`<a href="tel:${esc(tel)}">${x('call')}</a>`:''}<a href="https://www.google.com/maps/dir/?api=1&destination=${z.lat},${z.lon}" target="_blank" rel="noopener">${x('route')}</a></div></div>`};
+const rated=k=>poi.filter(z=>z.k===k).map(z=>({z,s:status(parse(z.h),when(),k)}));
+// Прво отворени, потоа без потврдено време, на крај затворени; во секоја група најблиските
+const pick=(k,o,u,c)=>{const a=rated(k),g=q=>a.filter(({s})=>s.s===q);return[...g('open').slice(0,o),...g('?').slice(0,u),...g('closed').slice(0,g('open').length?Math.min(c,2):c)]};
+const block=(h,rows)=>`<h2>${h}</h2>${rows.length?rows.map(row).join(''):`<p class="s">${x('none')}</p>`}`;
+const timer=()=>{const d=when();return`<div class="tm"><label class="s" for="tm">${x('when')}</label><input id="tm" type="datetime-local" value="${iso(d)}T${hm(d)}"><button id="tnow" ${t?'':'aria-pressed="true"'}>${x('now')}</button></div>`};
+const wait=()=>pst==='err'?`<p>${x('err')} <button class="btn" id="again">${x('retry')}</button></p>`:`<p class="s">${x('wait')}</p>`;
+const doctor=()=>{const at=loc.cc==='AT',d=duty(when());let h='';
+ if(at){h+=`<div class="em"><a href="tel:144"><b>144</b>${x('e144')}</a><a href="tel:141"><b>141</b>${x('e141')}</a><a href="tel:1450"><b>1450</b>${x('e1450')}</a></div>`;
+  h+=`<p class="note">${loc.state!=='Salzburg'?x('other'):d.on?`<strong>${x('on')}</strong> ${x('on2')}`:d.night?x('night'):x('from')(d.from)}</p>`}
+ else h+=`<div class="em"><a href="tel:112"><b>112</b>${x('e144')}</a></div><p class="note">${x('abroad')}</p>`;
+ if(!poi)return h+wait();
+ return h+block(x('doc'),pick('doc',4,3,4))+block(x('ph'),pick('ph',3,1,3))+(at?`<p><a href="tel:1455">${x('phduty')}</a></p>`:'')+block(x('hosp'),poi.filter(z=>z.k==='hosp').slice(0,2).map(z=>({z,s:status(parse(z.h),when(),'hosp')})))+`<p class="s ft">${x('osm')}</p>`};
+const shops=()=>{if(!poi)return wait();const a=rated('shop'),open=a.filter(q=>q.s.s==='open'),big=open.filter(q=>!q.z.conv),fu=rated('fuel').filter(q=>q.s.s==='open').slice(0,4);
+ const fuel=fu.length?fu.map(row).join(''):`<p class="s">${x('nofuel')}</p>`;
+ if(big.length)return block(x('shops'),pick('shop',6,2,2))+`<h2>${x('fuel')}</h2>`+fuel+`<p class="s ft">${x('osm')}</p>`;
+ return`<p class="note"><strong>${x('allshut')}</strong></p>`+[...fu,...open].sort((p,q)=>p.z.min-q.z.min).map(row).join('')+(fu.length||open.length?'':fuel)+block(x('shops'),a.filter(q=>q.s.s==='closed').slice(0,5).concat(a.filter(q=>q.s.s==='?').slice(0,2)))+`<p class="s ft">${x('osm')}</p>`};
+const D=s=>{const[y,m,d]=s.split('-');return new Date(+y,m-1,+d)};
+const trash=()=>{const now=iso(new Date()),n=s=>Math.round((D(s)-day0(new Date()))/DAY),big=(k,s)=>{const d=D(s);return`<div class="tr"><span class="s">${x(k)}</span><strong>${x('days')[d.getDay()]} ${dd(d)}</strong><span>${x('ind')(n(s))}</span></div>`};
+ if(loc.zip==='5532'||loc.city==='Filzmoos'){const nx=k=>PLAN[k].filter(s=>s>=now),r=nx('rest');
+  return(r.length?`<div class="first">${big('rest',r[0])}<p class="s">${x('out')}</p></div>${nx('bio')[0]?big('bio',nx('bio')[0]):''}${nx('yellow')[0]?big('yellow',nx('yellow')[0]):''}<h2>${x('next')} · Restmüll</h2><ul>${r.slice(1,7).map(s=>`<li>${x('days')[D(s).getDay()]} ${dd(D(s))}</li>`).join('')}</ul>`:`<p>${x('nodate')}</p>`)+`<p class="ft"><a href="https://www.filzmoos.salzburg.at/Muellabfuhrkalender" target="_blank" rel="noopener">${x('src')}</a></p>`}
+ const key='gjubre:'+(loc.zip||loc.city),o=get(key,null),city=esc(loc.city||loc.label);let h='';
+ if(o&&/^\d{4}-\d\d-\d\d$/.test(o.d)&&+o.w>0){const L2=[];for(let d=D(o.d);L2.length<5;d=plus(d,7*o.w))if(iso(d)>=now)L2.push(iso(d));h=`<div class="first">${big('rest',L2[0])}<p class="s">${x('yours')}</p></div><ul>${L2.slice(1).map(s=>`<li>${x('days')[D(s).getDay()]} ${dd(D(s))}</li>`).join('')}</ul>`}else h=`<p>${x('own')(city)}</p>`;
+ return h+`<form id="own"><label class="s" for="od">${x('date')}</label><input id="od" type="date" value="${esc(o?.d||'')}" required><label class="s" for="ow">${x('every')}</label><select id="ow">${[1,2,3,4,6,8].map(w=>`<option ${w===+(o?.w||2)?'selected':''}>${w}</option>`).join('')}</select><button class="btn">${x('save')}</button></form><p class="ft"><a href="https://www.google.com/search?q=${encodeURIComponent('Müllabfuhr Termine Restmüll '+(loc.city||loc.label))}" target="_blank" rel="noopener">${x('look')}</a></p>`};
+
+const paint=()=>{const f=document.activeElement?.id;if(f==='tm'||f==='q'&&panel&&$('q'))if(!paint.force)return void(paint.late=true);
+ $('tabs').innerHTML=x('tabs').map((n,i)=>`<button data-tab="${i}" aria-pressed="${i===tab}">${n}</button>`).join('');
+ $('lbtn').querySelector('span').textContent=loc.label;$('lbtn').setAttribute('aria-expanded',panel);$('lbtn').setAttribute('aria-label',x('loc')+': '+loc.label);
+ const q=$('q')?.value||'';$('lpan').hidden=!panel;
+ $('lpan').innerHTML=!panel?'':`<form id="lf"><input id="q" type="search" placeholder="${x('addr')}" aria-label="${x('addr')}" value="${esc(q)}" autocomplete="street-address"><button class="btn">${x('find')}</button></form><p id="lm">${esc(msg)}</p>${res.map((r,i)=>`<button class="hit" data-hit="${i}">${esc(r.label)}<span class="s"> ${esc([r.zip,r.state,r.cc].filter(Boolean).join(' · '))}</span></button>`).join('')}<div class="k"><button class="btn" id="gps">${x('gps')}</button><button class="btn" id="ldef">${x('def')}</button></div><p class="s">${x('priv')}</p>`;
+ $('ski').hidden=tab!==0;$('ok').hidden=tab===0;document.body.classList.toggle('other',tab!==0);
+ if(tab)$('ok').innerHTML=`<h1>${x('tabs')[tab]}</h1>`+(tab===3?trash():timer()+(tab===1?doctor():shops()));
+ if(f&&$(f)&&f!=='tm')$(f).focus({preventScroll:true})};
+const force=()=>{paint.force=true;paint();paint.force=false};
+const go=i=>{tab=i;panel=false;force();onTab(tab);if((i===1||i===2)&&!poi&&pst!=='wait')load()};
+document.addEventListener('click',async e=>{const b=e.target.closest('button');if(!b)return;
+ if(b.dataset.tab)go(+b.dataset.tab);else if(b.id==='lbtn'){panel=!panel;msg='';res=[];force()}
+ else if(b.dataset.hit)setLoc(res[+b.dataset.hit]);else if(b.id==='ldef')setLoc(DEF);else if(b.id==='again')load();
+ else if(b.id==='tnow'){t=null;force()}
+ else if(b.id==='gps'){msg=x('wait');force();if(!navigator.geolocation){msg=x('gpserr');return force()}
+  navigator.geolocation.getCurrentPosition(async p=>{const c={lat:p.coords.latitude,lon:p.coords.longitude};let l={...c,label:x('gps'),city:'',zip:'',state:'',cc:''};
+   try{const j=await J(`https://photon.komoot.io/reverse?lang=de&lat=${c.lat.toFixed(5)}&lon=${c.lon.toFixed(5)}`);if(j.features[0]){const q=place(j.features[0]);l={...q,...c,label:q.city||q.label}}}catch(z){}setLoc(l)},()=>{msg=x('gpserr');force()},{timeout:15000,maximumAge:3e5})}});
+document.addEventListener('submit',async e=>{e.preventDefault();if(e.target.id==='own'){put('gjubre:'+(loc.zip||loc.city),{d:$('od').value,w:+$('ow').value});return force()}
+ if(e.target.id!=='lf')return;const q=$('q').value.trim();if(!q)return;msg=x('wait');res=[];force();
+ try{const j=await J(`https://photon.komoot.io/api/?limit=5&lang=de&lat=${loc.lat.toFixed(2)}&lon=${loc.lon.toFixed(2)}&q=${encodeURIComponent(q)}`);const seen=new Set();res=j.features.map(place).filter(r=>{const k=r.label+r.zip;return!seen.has(k)&&seen.add(k)});msg=res.length?'':x('nores')}catch(z){msg=x('err')}force()});
+document.addEventListener('change',e=>{if(e.target.id==='tm'){const d=new Date(e.target.value);t=isNaN(d)?null:d;force()}});
+document.addEventListener('focusout',()=>setTimeout(()=>{if(paint.late){paint.late=false;paint()}},0));
+setInterval(()=>{if((tab===1||tab===2)&&!t)paint()},60000);
+return{init(o){lg=o.lang;onLoc=o.onLoc;onTab=o.onTab;force();if(loc.lat!==DEF.lat||loc.lon!==DEF.lon)onLoc(loc)},lang(l){lg=l;force()},drive,isDef:()=>loc.lat===DEF.lat&&loc.lon===DEF.lon};
+})();
+if(typeof module!=='undefined')module.exports=Okolu;
