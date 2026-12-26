@@ -40,13 +40,13 @@ summary::after{content:"";width:9px;height:9px;border:solid currentColor;border-
 const L={
 mk:{today:'Топ 3 за денес',tom:'Топ 3 за утре',load:'Ја вчитувам прогнозата…',err:'Прогнозата не се вчита. Пробувам пак за 1 минута.',upd:'проверено',prev:'Претходна камера',next:'Следна камера',pause:'Пауза',play:'Продолжи',fs:'Цел екран',sec:n=>`Менувај камера на ${n} сек.`,all:'Останати, по ред',top3:'Топ 3',closed:'Затворен денес',back:'Врати го',own:'посебна карта',shut:'затворен',km:'км',min:'мин',inn:'Сменето во',
 c:{rain:'дожд',soft:'мек снег',fresh:'нов снег',sun:'сонце',ok:'без дожд'},d:['Температура','Нов снег (48 ч)','Дожд','Сонце','Ветер','Пат од Filzmoos'],at:'на',m:'м',cm:'см',mm:'мм',h:'ч',to:'до',kmh:'км/ч',dry:'нема',
-days:['недела','понеделник','вторник','среда','четврток','петок','сабота'],foot:'Се проверува на 10 минути, според прогнозата за средината на планината до 16 ч. Не знае кои жичари работат ни каква е опасноста од лавини. Поблиските центри имаат мала предност. Топ 3 се бира само од поголемите центри на Ski amadé. Патот е без сообраќај. Извори: Open-Meteo, OSRM / OpenStreetMap, feratel, Panomax, Shuttleberg.'},
+days:['недела','понеделник','вторник','среда','четврток','петок','сабота'],foot:'Се проверува на 15 минути, според прогнозата за средината на планината до 16 ч. Не знае кои жичари работат ни каква е опасноста од лавини. Поблиските центри имаат мала предност. Топ 3 се бира само од поголемите центри на Ski amadé. Патот е без сообраќај. Извори: Open-Meteo, OSRM / OpenStreetMap, feratel, Panomax, Shuttleberg.'},
 en:{today:'Top 3 for today',tom:'Top 3 for tomorrow',load:'Loading the forecast…',err:'The forecast did not load. Trying again in 1 minute.',upd:'checked',prev:'Previous camera',next:'Next camera',pause:'Pause',play:'Resume',fs:'Full screen',sec:n=>`Change camera every ${n} sec`,all:'The rest, ranked',top3:'Top 3',closed:'Closed today',back:'Restore',own:'separate pass',shut:'closed',km:'km',min:'min',inn:'Changed at',
 c:{rain:'rain',soft:'soft snow',fresh:'new snow',sun:'sun',ok:'no rain'},d:['Temperature','New snow (48 h)','Rain','Sun','Wind','Drive from Filzmoos'],at:'at',m:'m',cm:'cm',mm:'mm',h:'h',to:'up to',kmh:'km/h',dry:'none',
-days:['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'],foot:'Checked every 10 minutes, using the mid-mountain forecast until 4 pm. It does not know which lifts are running or the avalanche danger. Closer resorts get a small advantage. The top 3 comes only from the larger Ski amadé resorts. Drives are without traffic. Sources: Open-Meteo, OSRM / OpenStreetMap, feratel, Panomax, Shuttleberg.'},
+days:['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'],foot:'Checked every 15 minutes, using the mid-mountain forecast until 4 pm. It does not know which lifts are running or the avalanche danger. Closer resorts get a small advantage. The top 3 comes only from the larger Ski amadé resorts. Drives are without traffic. Sources: Open-Meteo, OSRM / OpenStreetMap, feratel, Panomax, Shuttleberg.'},
 sk:{today:'Top 3 na dnes',tom:'Top 3 na zajtra',load:'Načítavam predpoveď…',err:'Predpoveď sa nenačítala. Skúsim to znova o 1 minútu.',upd:'overené',prev:'Predchádzajúca kamera',next:'Ďalšia kamera',pause:'Pauza',play:'Pokračovať',fs:'Celá obrazovka',sec:n=>`Meniť kameru každých ${n} s`,all:'Ostatné, podľa poradia',top3:'Top 3',closed:'Dnes zatvorené',back:'Vrátiť',own:'samostatný skipas',shut:'zatvorené',km:'km',min:'min',inn:'Zmenené o',
 c:{rain:'dážď',soft:'mäkký sneh',fresh:'nový sneh',sun:'slnko',ok:'bez dažďa'},d:['Teplota','Nový sneh (48 h)','Dážď','Slnko','Vietor','Cesta z Filzmoosu'],at:'vo výške',m:'m',cm:'cm',mm:'mm',h:'h',to:'do',kmh:'km/h',dry:'nie je',
-days:['nedeľa','pondelok','utorok','streda','štvrtok','piatok','sobota'],foot:'Overuje sa každých 10 minút podľa predpovede pre stred hory do 16:00. Nevie, ktoré lanovky premávajú, ani aké je lavínové nebezpečenstvo. Bližšie strediská majú malú výhodu. Top 3 sa vyberá len z väčších stredísk Ski amadé. Cesta je bez premávky. Zdroje: Open-Meteo, OSRM / OpenStreetMap, feratel, Panomax, Shuttleberg.'}};
+days:['nedeľa','pondelok','utorok','streda','štvrtok','piatok','sobota'],foot:'Overuje sa každých 15 minút podľa predpovede pre stred hory do 16:00. Nevie, ktoré lanovky premávajú, ani aké je lavínové nebezpečenstvo. Bližšie strediská majú malú výhodu. Top 3 sa vyberá len z väčších stredísk Ski amadé. Cesta je bez premávky. Zdroje: Open-Meteo, OSRM / OpenStreetMap, feratel, Panomax, Shuttleberg.'}};
 const F=(n,i)=>[n,'https://webtv.feratel.com/webtv/?design=v5&cam='+i+'&c27=1'],P=(n,h)=>[n+' 360°','https://'+h],S=(n,i)=>[n,'https://api.shuttleberg.com/api/v1/webcams/cam'+i+'.mp4'];
 // id, име, lat, lon, средна висина, км, мин (од центарот на Filzmoos, OSRM), камери, вид: s = мал центар, o = надвор од Ski amadé
 const R=[
@@ -117,8 +117,7 @@ const build=()=>{if(focus)return paint();const top=best(),next=[];for(let k=0;k<
 // Последната прогноза се чува, за страницата да се отвори веднаш и кога сервисот е бавен
 const use=(a,now)=>{loadOff();const tom=now.getHours()>=16,d=new Date(now);if(tom)d.setDate(d.getDate()+1);
   const old=when&&when.day===day(d)?best().map(r=>r.id):null,a0=tom?9:Math.min(14,Math.max(9,now.getHours()));
-  // Центар што веќе е во топ 3 има 2 поени предност, за да не се менуваат при секоја ситница
-  rank=R.map((r,k)=>score(r,a[k].hourly,day(d),a0)).sort((p,q)=>q.v+(old?.includes(q.id)?2:0)-p.v-(old?.includes(p.id)?2:0));
+  rank=R.map((r,k)=>score(r,a[k].hourly,day(d),a0)).sort((p,q)=>q.v-p.v);
   when={d,day:day(d),tom,at:pad(now.getHours())+':'+pad(now.getMinutes())};state='ok';
   const inn=old?best().filter(r=>!old.includes(r.id)):[];if(inn.length)chg={at:when.at,n:inn.map(r=>r.n).join(', ')};else if(!old)chg=null;build()};
 const load=async()=>{const c=new AbortController(),w=setTimeout(()=>c.abort(),30000);
@@ -140,5 +139,5 @@ document.querySelector('aside').addEventListener('click',e=>{const m=e.target.cl
  if(b.dataset.off){const d=b.dataset.off;off=off.includes(d)?off.filter(z=>z!==d):[...off,d];try{localStorage.setItem(key(),JSON.stringify(off))}catch(z){}rank.length?build():paint()}});
 paint();
 try{const p=JSON.parse(localStorage.getItem('prognoza')),n=new Date();if(p&&Date.now()-p.t<108e5&&day(new Date(p.t))===day(n)&&p.ids===R.map(r=>r.id).join()){use(p.a,n);const t=new Date(p.t);when.at=pad(t.getHours())+':'+pad(t.getMinutes());paint()}}catch(e){}
-load();setInterval(load,600000);
+load();setInterval(load,900000);
 }</script></body></html>
