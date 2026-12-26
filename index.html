@@ -29,8 +29,9 @@ input,.btn{font:inherit;color:inherit;min-height:44px;border-radius:8px;border:0
 #tabs{display:flex;gap:2px;margin:6px -4px 14px;border-bottom:1px solid #1b4058}#tabs button{flex:1 1 auto;font-size:15px;padding:0 5px;border-radius:0;color:#a9c3d3}#tabs [aria-pressed=true]{color:#fff;font-weight:700;box-shadow:inset 0 -3px #ffd23f}
 .tm{display:flex;align-items:center;gap:8px;margin:10px 0 14px}.tm button{background:#1b4058;padding:0 12px}.tm [aria-pressed=true]{background:#ffd23f;color:#0b2233;font-weight:700}
 .em{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}.em a{background:#123248;border-radius:10px;padding:8px;color:#f3f8fb;text-decoration:none;font-size:13px;line-height:1.25}.em b{display:block;font-size:24px;line-height:1.2}.em a:first-child{background:#c62f22}
+.go{display:inline-flex;align-items:center;min-height:40px;padding:0 11px;border-radius:8px;background:#2b7fb8;color:#fff;text-decoration:none;font-size:14px;font-weight:700;white-space:nowrap;flex:none}.pl .k a.go{background:#2b7fb8;color:#fff}
 .note{margin:12px 0 0;line-height:1.4}.note strong{display:inline}.pl{border-top:1px solid #1b4058;padding:10px 0;font-size:14px}.pl strong{font-size:16px}.pl .k{margin-top:6px}.pl .k a{display:inline-flex;align-items:center;min-height:40px;padding:0 12px;border-radius:8px;background:#1b4058;color:#f3f8fb;text-decoration:none}.yes{color:#7fe0a0;font-weight:600}.nope{color:#ffb27a}
-#ok a:not(.em a,.k a){color:#8fd0f5}.ft{margin-top:20px}.tr{display:grid;gap:2px;padding:12px 0;border-top:1px solid #1b4058}.tr strong{font-size:18px}.first{background:#123248;border-radius:10px;padding:4px 14px 12px;margin:12px 0}.first .tr{border:0;padding-bottom:6px}.first .tr strong{font-size:28px;line-height:1.1}.first .tr>span:last-child{color:#ffd23f;font-weight:700}#ok ul{list-style:none;margin:0;padding:0}#ok li{padding:6px 0;border-top:1px solid #1b4058}#own{display:grid;gap:8px;margin-top:14px}#own select{background:#1b4058;padding:0 8px}
+#ok a:not(.em a,.k a,.go){color:#8fd0f5}.ft{margin-top:20px}.tr{display:grid;gap:2px;padding:12px 0;border-top:1px solid #1b4058}.tr strong{font-size:18px}.first{background:#123248;border-radius:10px;padding:4px 14px 12px;margin:12px 0}.first .tr{border:0;padding-bottom:6px}.first .tr strong{font-size:28px;line-height:1.1}.first .tr>span:last-child{color:#ffd23f;font-weight:700}#ok ul{list-style:none;margin:0;padding:0}#ok li{padding:6px 0;border-top:1px solid #1b4058}#own{display:grid;gap:8px;margin-top:14px}#own select{background:#1b4058;padding:0 8px}
 @media(max-width:800px){.other #stage{display:none}html,body{height:auto}body{display:block}#stage{height:46vh;position:sticky;top:0;z-index:5}aside{overflow:visible}.ctl{top:46vh}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style></head><body>
@@ -50,7 +51,7 @@ input,.btn{font:inherit;color:inherit;min-height:44px;border-radius:8px;border:0
 </section>
 <section id="ok" hidden></section>
 </aside>
-<script src="okolu.js?v=6d4b3113"></script>
+<script src="okolu.js?v=e8295521"></script>
 <script>{
 const L={
 mk:{today:'Топ 3 за денес',tom:'Топ 3 за утре',load:'Ја вчитувам прогнозата…',err:'Прогнозата не се вчита. Пробувам пак за 1 минута.',upd:'проверено',prev:'Претходна камера',next:'Следна камера',pause:'Пауза',play:'Продолжи',fs:'Цел екран',sec:n=>`Менувај камера на ${n} сек.`,all:'Останати, по ред',top3:'Топ 3',closed:'Затворен денес',back:'Врати го',own:'посебна карта',shut:'затворен',km:'км',min:'мин',inn:'Сменето во',
@@ -65,7 +66,7 @@ days:['nedeľa','pondelok','utorok','streda','štvrtok','piatok','sobota'],foot:
 const F=(n,i)=>[n,'https://webtv.feratel.com/webtv/?design=v5&cam='+i+'&c27=1'],P=(n,h)=>[n+' 360°','https://'+h],S=(n,i)=>[n,'https://api.shuttleberg.com/api/v1/webcams/cam'+i+'.mp4'];
 // id, име, lat, lon, средна висина, км, мин (од центарот на Filzmoos, OSRM), камери, вид: s = мал центар, o = надвор од Ski amadé
 const R=[
-['zau','Zauchensee',47.287,13.44,1800,29,44,[F('Gamskogelhütte',5270),F('Weltcuparena',5272)]],
+['zau','Zauchensee',47.287,13.44,1800,29,40,[F('Gamskogelhütte',5270),F('Weltcuparena',5272)]],
 ['sno','Flachau – Wagrain – St. Johann',47.33,13.35,1400,20,25,[F('Flachau',5216),F('Wagrain',5292),F('St. Johann',5285)]],
 ['shu','Shuttleberg',47.285,13.365,1500,26,27,[S('Powder Shuttle',3),S('Absolut Shuttle',4),S('SunHouse',2)]],
 ['rad','Radstadt – Altenmarkt',47.36,13.46,1200,22,29,[F('Kemahdhöhe',5271)]],
@@ -75,18 +76,18 @@ const R=[
 ['hwu','Hochwurzen',47.36,13.64,1450,25,35,[P('Hochwurzen','hochwurzen.panomax.com/'),F('Gipfelbahn',5423)]],
 ['hau','Hauser Kaibling',47.376,13.77,1500,28,37,[F('Kaibling',5460),P('Senderplateau','hauserkaibling.panomax.com/')]],
 ['rei','Reiteralm',47.36,13.6,1450,23,34,[F('Gasselhöhe',5415),F('Preunegg Jet',25416),F('Reiteralmsee',5417)]],
-['fag','Fageralm',47.361,13.537,1450,29,38,[F('Vorderfager',5418)]],
-['ram','Ramsau – Rittisberg',47.419,13.603,1350,14,20,[P('Rittisberg','rittisberg.panomax.com')],'s'],
+['fag','Fageralm',47.361,13.537,1450,27,35,[F('Vorderfager',5418)]],
+['ram','Ramsau – Rittisberg',47.419,13.603,1350,12,17,[P('Rittisberg','rittisberg.panomax.com')],'s'],
 ['gal','Galsterberg',47.385,13.866,1500,38,53,[P('Galsterbergalm','galsterberg.panomax.com/'),P('Vorderkar','galsterberg.panomax.com/vorderkar')],'s'],
 ['sch','Schlossalm – Stubnerkogel',47.15,13.07,1700,66,66,[F('Schlossalm',5202),F('Stubnerkogel',5195),F('Weitmoser',5208)]],
-['gra','Graukogel',47.105,13.165,1700,75,77,[F('Graukogel',5196)],'s'],
+['gra','Graukogel',47.105,13.165,1700,73,74,[F('Graukogel',5196)],'s'],
 ['spo','Sportgastein',47.06,13.05,2100,82,89,[F('Kreuzkogel',5201)]],
 ['dor','Dorfgastein – Großarl',47.22,13.14,1500,58,58,[F('Fulseck',5203),F('Kreuzkogel',5015),F('Harbach',5016)]],
 ['hko','Hochkönig',47.39,12.95,1500,41,42,[F('Aberg',5246),F('Kingscab',5262),F('Hochmais',5245)]],
 ['obe','Obertauern',47.25,13.555,1950,41,43,[F('Grünwaldkopf',5264),F('Hochalmkopf',5269),F('Zehnerkar',5251),F('Kirchbühel',5266)],'o']
 ].map(([id,n,la,lo,e,km,min,cams,kind])=>({id,n,la,lo,e,km,min,km0:km,min0:min,cams,kind}));
 // Долни станици, за пат од друга локација
-const GO={zau:[47.2905,13.454],sno:[47.35343,13.38562],shu:[47.2944,13.399],rad:[47.3724,13.4667],fil:[47.43242,13.52133],ebe:[47.4016,13.4005],pla:[47.39264,13.69331],hwu:[47.37689,13.65429],hau:[47.40622,13.76663],rei:[47.37497,13.61367],fag:[47.3765,13.556],ram:[47.4105,13.62],gal:[47.4051,13.8638],sch:[47.16737,13.09837],gra:[47.112,13.143],spo:[47.06091,13.05863],dor:[47.24476,13.11042],hko:[47.38043,13.10928],obe:[47.2494,13.557]};
+const GO={zau:[47.2907,13.457],sno:[47.35343,13.38562],shu:[47.2944,13.399],rad:[47.3724,13.4667],fil:[47.43242,13.52133],ebe:[47.4016,13.4005],pla:[47.39264,13.69331],hwu:[47.37689,13.65429],hau:[47.40622,13.76663],rei:[47.37497,13.61367],fag:[47.3776,13.5463],ram:[47.4224,13.6237],gal:[47.4051,13.8638],sch:[47.16737,13.09837],gra:[47.1161,13.1398],spo:[47.06091,13.05863],dor:[47.24476,13.11042],hko:[47.38043,13.10928],obe:[47.2494,13.557]};
 const $=i=>document.getElementById(i),pad=n=>String(n).padStart(2,'0'),day=d=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
 const I={pause:'<svg viewBox="0 0 24 24"><path d="M6 4h4v16H6zM14 4h4v16h-4z"/></svg>',play:'<svg viewBox="0 0 24 24"><path d="M7 4v16l13-8z"/></svg>'};
 let lg='mk';try{const v=localStorage.getItem('jazik');if(L[v])lg=v}catch(e){}
@@ -107,7 +108,7 @@ const more=r=>{const d=x('d'),rows=r.t===undefined?[]:[[d[0],`${deg(r)} ${x('at'
  rows.push([d[5],`${r.km} ${x('km')} · ${r.min} ${x('min')}`]);
  return`<div class="in"><dl>${rows.map(([a,b])=>`<dt class="s">${a}</dt><dd>${b}</dd>`).join('')}</dl><div class="k">${r.cams.map((c,k)=>`<button class="${cur?.c.url===c[1]?'on':''}" data-c="${r.id}:${k}">${c[0]}</button>`).join('')}${r.kind==='o'?'':`<button class="x" data-off="${r.id}">${x(off.includes(r.id)?'back':'closed')}</button>`}</div></div>`};
 const item=(r,k)=>{const o=r.id,top=k<4,shut=off.includes(r.id),now=cur&&cur.c.id===r.id;
- return`<details data-o="${o}" class="${now?'now':''} ${shut?'off':''}" ${open.has(o)?'open':''}><summary><b>${k||''}</b><span><strong>${r.n}</strong><span class="s">${shut?x('shut'):r.t===undefined?'':`${deg(r)} · ${cond(r)} · `}${shut?'':`${r.min} ${x('min')}`}</span>${top&&k?'':r.kind==='o'?` <span class="tag no">${x('own')}</span>`:' <span class="tag">Ski amadé</span>'}</span></summary>${more(r)}</details>`};
+ return`<details data-o="${o}" class="${now?'now':''} ${shut?'off':''}" ${open.has(o)?'open':''}><summary><b>${k||''}</b><span><strong>${r.n}</strong><span class="s">${shut?x('shut'):r.t===undefined?'':`${deg(r)} · ${cond(r)} · `}${shut?'':`${r.min} ${x('min')}`}</span>${top&&k?'':r.kind==='o'?` <span class="tag no">${x('own')}</span>`:' <span class="tag">Ski amadé</span>'}</span><a class="go" href="https://www.google.com/maps/dir/?api=1&destination=${GO[r.id]}&travelmode=driving" target="_blank" rel="noopener" aria-label="Google Maps: ${r.n}">Go to</a></summary>${more(r)}</details>`};
 const paint=()=>{const all=rank.length?rank:R;document.documentElement.lang=lg;
  document.querySelectorAll('#lang button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.l===lg));
  for(const b of['prev','next','fs'])$(b).setAttribute('aria-label',x(b));$('play').innerHTML=I[run?'pause':'play'];$('play').setAttribute('aria-label',x(run?'pause':'play'));
@@ -149,7 +150,7 @@ $('play').onclick=()=>{run=!run;if(run&&cur&&!list.some(c=>c.url===cur.c.url))sh
 $('lang').onclick=e=>{const l=e.target.dataset.l;if(!l)return;lg=l;try{localStorage.setItem('jazik',l)}catch(z){}Okolu.lang(l);paint()};
 $('fs').onclick=()=>{const D=document,E=D.documentElement;if(D.fullscreenElement||D.webkitFullscreenElement)(D.exitFullscreen||D.webkitExitFullscreen).call(D);else(E.requestFullscreen||E.webkitRequestFullscreen)?.call(E)};
 $('home').onclick=()=>go(null);
-document.querySelector('aside').addEventListener('click',e=>{const m=e.target.closest('summary');
+document.querySelector('aside').addEventListener('click',e=>{if(e.target.closest('a'))return;const m=e.target.closest('summary');
  if(m){e.preventDefault();const o=m.parentNode.dataset.o;if(open.has(o)){open.delete(o);paint()}else go(o);document.querySelector(`[data-o="${o}"] summary`)?.focus({preventScroll:true});return}
  const b=e.target.closest('button');if(!b)return;
  if(b.dataset.c){const[id,k]=b.dataset.c.split(':');if(focus!==id)go(id);run=false;show(+k)}
