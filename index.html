@@ -30,7 +30,7 @@ input,.btn{font:inherit;color:inherit;min-height:44px;border-radius:8px;border:0
 .tm{display:flex;align-items:center;gap:8px;margin:10px 0 14px}.tm button{background:#1b4058;padding:0 12px}.tm [aria-pressed=true]{background:#ffd23f;color:#0b2233;font-weight:700}
 .em{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}.em a{background:#123248;border-radius:10px;padding:8px;color:#f3f8fb;text-decoration:none;font-size:13px;line-height:1.25}.em b{display:block;font-size:24px;line-height:1.2}.em a:first-child{background:#c62f22}
 .go{display:inline-flex;align-items:center;min-height:40px;padding:0 11px;border-radius:8px;background:#2b7fb8;color:#fff;text-decoration:none;font-size:14px;font-weight:700;white-space:nowrap;flex:none}.pl .k a.go{background:#2b7fb8;color:#fff}
-.note{margin:12px 0 0;line-height:1.4}.note strong{display:inline}.pl{border-top:1px solid #1b4058;padding:10px 0;font-size:14px}.pl strong{font-size:16px}.nt{display:block;margin-top:2px;line-height:1.35}.pl .k{margin-top:6px}.pl .k a{display:inline-flex;align-items:center;min-height:40px;padding:0 12px;border-radius:8px;background:#1b4058;color:#f3f8fb;text-decoration:none}.yes{color:#7fe0a0;font-weight:600}.nope{color:#ffb27a}
+.note{margin:12px 0 0;line-height:1.4}.note strong{display:inline}.pl{border-top:1px solid #1b4058;padding:10px 0;font-size:14px}.pl strong{font-size:16px}#road{background:#5a3110;border-radius:10px;padding:10px 12px;margin:0 0 14px;font-size:14px;line-height:1.4}#road strong{display:inline}#road a{color:#ffd9b0}#ok .pl strong a{color:#f3f8fb}.nt{display:block;margin-top:2px;line-height:1.35}.pl .k{margin-top:6px}.pl .k a{display:inline-flex;align-items:center;min-height:40px;padding:0 12px;border-radius:8px;background:#1b4058;color:#f3f8fb;text-decoration:none}.yes{color:#7fe0a0;font-weight:600}.nope{color:#ffb27a}
 #ok a:not(.em a,.k a,.go){color:#8fd0f5}.ft{margin-top:20px}.tr{display:grid;gap:2px;padding:12px 0;border-top:1px solid #1b4058}.tr strong{font-size:18px}.first{background:#123248;border-radius:10px;padding:4px 14px 12px;margin:12px 0}.first .tr{border:0;padding-bottom:6px}.first .tr strong{font-size:28px;line-height:1.1}.first .tr>span:last-child{color:#ffd23f;font-weight:700}#ok ul{list-style:none;margin:0;padding:0}#ok li{padding:6px 0;border-top:1px solid #1b4058}#own{display:grid;gap:8px;margin-top:14px}#own select{background:#1b4058;padding:0 8px}
 @media(max-width:800px){.other #stage{display:none}html,body{height:auto}body{display:block}#stage{height:46vh;position:sticky;top:0;z-index:5}aside{overflow:visible}.ctl{top:46vh}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
@@ -40,6 +40,7 @@ input,.btn{font:inherit;color:inherit;min-height:44px;border-radius:8px;border:0
 <div class="head"><button id="lbtn" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 5 7 13 7 13s7-8 7-13a7 7 0 0 0-7-7zm0 9.500A2.500 2.500 0 1 1 12 6.500a2.500 2.500 0 0 1 0 5z"/></svg><span></span></button><div id="lang"><button data-l="mk">МК</button><button data-l="en">EN</button><button data-l="sk">SK</button></div></div>
 <div id="lpan" hidden></div>
 <nav id="tabs"></nav>
+<div id="road" hidden></div>
 <section id="ski">
 <h1 id="t"></h1>
 <p class="s" id="u"></p><p id="ch"></p>
@@ -51,7 +52,7 @@ input,.btn{font:inherit;color:inherit;min-height:44px;border-radius:8px;border:0
 </section>
 <section id="ok" hidden></section>
 </aside>
-<script src="okolu.js?v=65390059"></script>
+<script src="okolu.js?v=ad7dbf81"></script>
 <script>{
 const L={
 mk:{today:'Топ 3 за денес',tom:'Топ 3 за утре',load:'Ја вчитувам прогнозата…',err:'Прогнозата не се вчита. Пробувам пак за 1 минута.',upd:'проверено',prev:'Претходна камера',next:'Следна камера',pause:'Пауза',play:'Продолжи',fs:'Цел екран',sec:n=>`Менувај камера на ${n} сек.`,all:'Останати, по ред',top3:'Топ 3',closed:'Затворен денес',back:'Врати го',own:'посебна карта',shut:'затворен',km:'км',min:'мин',inn:'Сменето во',
