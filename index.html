@@ -39,6 +39,8 @@ input,.btn{font:inherit;color:inherit;min-height:44px;border-radius:8px;border:0
 @media(max-width:374px){#tabs{display:grid;grid-template-columns:repeat(3,1fr)}#tabs button{font-size:15px}}
 @media(max-width:800px){.other #stage{display:none}html,body{height:auto}body{display:block}#stage{height:46vh;position:sticky;top:0;z-index:5}aside{overflow:visible}.ctl{top:46vh}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
+.th{display:flex;align-items:center}#ib{display:grid;place-items:center;width:44px;height:44px;margin:-10px 0;text-decoration:none;flex:none}#ib span{width:22px;height:22px;border:2px solid #ffd23f;border-radius:50%;color:#ffd23f;font:700 14px/18px Georgia,serif;text-align:center}
+#info{width:min(440px,calc(100vw - 24px));max-height:calc(100dvh - 24px);overflow:auto;border:1px solid #45687e;border-radius:14px;background:#0b2233;color:#f3f8fb;padding:16px}#info::backdrop{background:#000a}#info .ih{display:flex;justify-content:space-between;align-items:center;gap:8px}#info h2{margin:0;font-size:20px;line-height:1.2}#info h3{font-size:15px;margin:16px 0 2px;color:#a9c3d3;font-weight:600}#ix{font-size:28px;line-height:1;flex:none;margin:-8px -8px -8px 0}#info ul{list-style:none;margin:0;padding:0}#info li{display:flex;align-items:center;gap:10px;padding:8px 0;border-top:1px solid #1b4058;line-height:1.3}#info li>span:nth-child(2){flex:1}#info li b{flex:none;white-space:nowrap}#info small{display:block;color:#a9c3d3;font-size:13px}#info .up b{color:#7fe0a0}#info .dn b{color:#ffb27a}#info .lv{display:grid;grid-template-columns:auto 1fr;gap:4px 14px;margin:4px 0 14px}.lv b{white-space:nowrap}
 </style></head><body>
 <main id="stage"><div id="bar"></div></main>
 <aside>
@@ -47,7 +49,7 @@ input,.btn{font:inherit;color:inherit;min-height:44px;border-radius:8px;border:0
 <nav id="tabs"></nav>
 <div id="road" hidden></div>
 <section id="ski">
-<h1 id="t"></h1>
+<div class="th"><h1 id="t"></h1><a id="ib" href="#bodovi" role="button" aria-haspopup="dialog"><span aria-hidden="true">i</span></a></div>
 <p class="s" id="u"></p><p id="ch"></p>
 <div class="ctl"><button id="prev"><svg viewBox="0 0 24 24"><path d="M15.5 4 7 12l8.500 8 1.500-1.700L10.200 12 17 5.700z"/></svg></button><button id="play"></button><button id="next"><svg viewBox="0 0 24 24"><path d="M8.500 4 17 12l-8.500 8L7 18.300 13.800 12 7 5.700z"/></svg></button><span id="cam"></span><button id="home" hidden></button><button id="fs"><svg viewBox="0 0 24 24"><path d="M4 4h6v2H6v4H4zM14 4h6v6h-2V6h-4zM4 14h2v4h4v2H4zM18 14h2v6h-6v-2h4z"/></svg></button></div>
 <div id="top"></div>
@@ -59,6 +61,7 @@ input,.btn{font:inherit;color:inherit;min-height:44px;border-radius:8px;border:0
 <section id="ok" hidden></section>
 <section id="lista" hidden></section>
 </aside>
+<dialog id="info" aria-labelledby="it"></dialog>
 <script src="okolu.js?v=2a1649d3"></script>
 <script src="lista.js?v=acdc3f4e"></script>
 <script>{
@@ -88,6 +91,8 @@ cq:['Zo wordt de top 3 gekozen','Elk skigebied begint met 70 punten. De verwacht
 today:'Top 3 voor vandaag',tom:'Top 3 voor morgen',load:'Verwachting wordt geladen…',err:'De verwachting is niet geladen. Over 1 minuut een nieuwe poging.',upd:'gecontroleerd',prev:'Vorige camera',next:'Volgende camera',pause:'Pauze',play:'Hervatten',fs:'Volledig scherm',sec:n=>`Elke ${n} sec. een andere camera`,all:'De rest, op volgorde',top3:'Top 3',closed:'Vandaag gesloten',back:'Terugzetten',own:'aparte skipas',shut:'gesloten',km:'km',min:'min',inn:'Gewijzigd om',
 c:{rain:'regen',soft:'zachte sneeuw',fresh:'verse sneeuw',sun:'zon',ok:'geen regen'},d:['Temperatuur','Verse sneeuw (48 uur)','Regen','Zon','Wind','Rit'],at:'op',m:'m',cm:'cm',mm:'mm',h:'uur',to:'tot',kmh:'km/u',dry:'geen',
 days:['zondag','maandag','dinsdag','woensdag','donderdag','vrijdag','zaterdag'],foot:'Wordt elke 15 minuten gecontroleerd, op basis van de verwachting voor halverwege de berg tot 16 uur. Welke liften draaien en hoe groot het lawinegevaar is, is hier niet bekend. Dichtbijgelegen gebieden krijgen een klein voordeel. De top 3 komt alleen uit de grotere gebieden van Ski amadé. Ritten zijn zonder verkeer. Bronnen: Open-Meteo, OSRM / OpenStreetMap, feratel, Panomax, Shuttleberg.'}};
+// Објаснување зад иконката „i“. Ако се смени score(), смени го и ова.
+const BD={"mk":["Како се бодува?","Секој центар почнува со 70 поени. Повеќе поени, подобро скијање.","Додава поени","Одзема поени",[["Нов снег","најмногу за 30 см","до +18"],["Сонце","најмногу ако е сончево цело време","до +18"]],[["Дожд денес","најмногу од 4 мм","до −45"],["Дожд претходните 24 ч","најмногу од 7,5 мм","до −15"],["Топло","за секој степен над 0°","−6"],["Силен ветер","за секои 10 км/ч над 45","−8"],["Пат со автомобил","за еден час возење","−7"]],"Што значи оцената",["одлично","добро","може, но нешто пречи","подобро друг центар или ден"],"Времето дава од 0 до 100, а потоа се одзема патот. Отворени жичари, лавини и гужва не влегуваат во оцената.","Затвори","под"],"en":["How does the score work?","Every resort starts with 70 points. More points, better skiing.","Adds points","Takes points away",[["New snow","the most at 30 cm","up to +18"],["Sun","the most if sunny all the time","up to +18"]],[["Rain today","the most from 4 mm","up to −45"],["Rain in the previous 24 h","the most from 7.5 mm","up to −15"],["Warmth","per degree above 0°","−6"],["Strong wind","per 10 km/h above 45","−8"],["Drive","per hour of driving","−7"]],"What the score means",["excellent","good","fine, but something gets in the way","better pick another resort or day"],"Weather gives 0 to 100, then the drive is taken off. Open lifts, avalanche danger and crowds are not part of the score.","Close","under"],"sk":["Ako sa boduje?","Každé stredisko začína so 70 bodmi. Viac bodov znamená lepšiu lyžovačku.","Pridáva body","Uberá body",[["Nový sneh","najviac pri 30 cm","do +18"],["Slnko","najviac, ak svieti celý čas","do +18"]],[["Dážď dnes","najviac od 4 mm","do −45"],["Dážď za predošlých 24 h","najviac od 7,5 mm","do −15"],["Teplo","za každý stupeň nad 0°","−6"],["Silný vietor","za každých 10 km/h nad 45","−8"],["Cesta autom","za hodinu jazdy","−7"]],"Čo znamená hodnotenie",["výborné","dobré","dá sa, ale niečo prekáža","radšej iné stredisko alebo deň"],"Počasie dá 0 až 100 a potom sa odpočíta cesta. Otvorené lanovky, lavíny a návštevnosť do hodnotenia nevstupujú.","Zavrieť","pod"],"de":["Wie wird bewertet?","Jedes Skigebiet startet mit 70 Punkten. Mehr Punkte, besseres Skifahren.","Bringt Punkte","Kostet Punkte",[["Neuschnee","am meisten bei 30 cm","bis +18"],["Sonne","am meisten bei durchgehend Sonne","bis +18"]],[["Regen heute","am meisten ab 4 mm","bis −45"],["Regen in den vorherigen 24 Std.","am meisten ab 7,5 mm","bis −15"],["Wärme","pro Grad über 0°","−6"],["Starker Wind","pro 10 km/h über 45","−8"],["Anfahrt","pro Stunde Fahrt","−7"]],"Was die Bewertung bedeutet",["ausgezeichnet","gut","geht, aber etwas stört","besser anderes Skigebiet oder anderer Tag"],"Das Wetter bringt 0 bis 100, danach wird die Anfahrt abgezogen. Offene Lifte, Lawinengefahr und Andrang zählen nicht mit.","Schließen","unter"],"nl":["Hoe werkt de score?","Elk skigebied begint met 70 punten. Meer punten, beter skiën.","Geeft punten","Kost punten",[["Verse sneeuw","het meest bij 30 cm","tot +18"],["Zon","het meest als de zon steeds schijnt","tot +18"]],[["Regen vandaag","het meest vanaf 4 mm","tot −45"],["Regen in de vorige 24 uur","het meest vanaf 7,5 mm","tot −15"],["Warmte","per graad boven 0°","−6"],["Harde wind","per 10 km/u boven 45","−8"],["Autorit","per uur rijden","−7"]],"Wat de score betekent",["uitstekend","goed","kan, maar er is een minpunt","liever een ander gebied of een andere dag"],"Het weer geeft 0 tot 100, daarna gaat de rit eraf. Open liften, lawinegevaar en drukte tellen niet mee.","Sluiten","onder"]};
 const F=(n,i)=>[n,'https://webtv.feratel.com/webtv/?design=v5&cam='+i+'&c27=1'],P=(n,h)=>[n+' 360°','https://'+h],S=(n,i)=>[n,'https://api.shuttleberg.com/api/v1/webcams/cam'+i+'.mp4'];
 // id, име, lat, lon, средна висина, км, мин (од центарот на Filzmoos, OSRM), камери, вид: s = мал центар, o = надвор од Ski amadé
 const R=[
@@ -150,11 +155,13 @@ const more=r=>{const d=x('d'),p=r.pt||{},rows=r.t===undefined?[]:[[x('base'),'',
  return`<div class="in"><dl>${rows.map(([a,b,v],k)=>`<dt class="s">${a}</dt><dd>${v===undefined?'':`<span class="pt">${r.t!==undefined&&!k?v:pts(v)}</span>`}${b}</dd>`).join('')}${r.pt?`<dt class="sum">${x('sc')}</dt><dd class="sum"><span class="pt">${Math.round(r.v)}</span>&nbsp;</dd>`:''}</dl><div class="k">${r.cams.map((c,k)=>`<button class="${cur?.c.url===c[1]?'on':''}" data-c="${r.id}:${k}">${c[0]}</button>`).join('')}${r.kind==='o'?'':`<button class="x" data-off="${r.id}">${x(off.includes(r.id)?'back':'closed')}</button>`}</div></div>`};
 const item=(r,k)=>{const o=r.id,top=k<4,shut=off.includes(r.id),now=cur&&cur.c.id===r.id;
  return`<details data-o="${o}" class="${now?'now':''} ${shut?'off':''}" ${open.has(o)?'open':''}><summary><b>${k||''}</b><span><strong>${r.n}</strong><span class="s">${shut?x('shut'):r.t===undefined?'':`${deg(r)} · ${cond(r)} · `}${shut?'':`${r.min} ${x('min')}`}${shut||!r.pt?'':` · ${lg==='de'?x('sc'):x('sc').toLowerCase()} ${Math.round(r.v)}`}</span>${shut?'':crowdRow(r)}${top&&k?'':r.kind==='o'?` <span class="tag no">${x('own')}</span>`:' <span class="tag">Ski amadé</span>'}</span><a class="go" href="https://www.google.com/maps/dir/?api=1&destination=${GO[r.id]}&travelmode=driving" target="_blank" rel="noopener" aria-label="Google Maps: ${r.n}">Go to</a></summary>${more(r)}</details>`};
+const info=()=>{const q=BD[lg],ul=(c,e,a)=>`<ul class="${c}">${a.map(([n,d,v],k)=>`<li><span aria-hidden="true">${e[k]}</span><span>${n}<small>${d}</small></span><b>${v}</b></li>`).join('')}</ul>`;
+ $('ib').setAttribute('aria-label',q[0]);$('info').innerHTML=`<div class="ih"><h2 id="it">${q[0]}</h2><button id="ix" aria-label="${q[9]}">×</button></div><p>${q[1]}</p><h3>${q[2]}</h3>${ul('up',['❄️','☀️'],q[4])}<h3>${q[3]}</h3>${ul('dn',['🌧️','☔','🌡️','💨','🚗'],q[5])}<h3>${q[6]}</h3><div class="lv">${['85+','70–85','50–70',q[10]+' 50'].map((b,k)=>`<b>${b}</b><span>${q[7][k]}</span>`).join('')}</div><p class="s">${q[8]}</p>`};
 const paint=()=>{const all=rank.length?rank:R;document.documentElement.lang=lg;
  $('lgb').innerHTML=FL[lg]+lg.toUpperCase();$('lgb').setAttribute('aria-label',JZ[lg]);document.querySelectorAll('#lgm button').forEach(b=>b.setAttribute('aria-checked',b.dataset.l===lg));
  for(const b of['prev','next','fs'])$(b).setAttribute('aria-label',x(b));$('play').innerHTML=I[run?'pause':'play'];$('play').setAttribute('aria-label',x(run?'pause':'play'));
  for(const o of $('sec').options){o.value=o.value;o.textContent=x('sec')(o.value)}
- $('t').textContent=x(when?.tom?'tom':'today');$('u').textContent=state!=='ok'?x(state):`${x('days')[when.d.getDay()]} ${when.d.getDate()}.${when.d.getMonth()+1}. · ${x('upd')} ${when.at}`;
+ $('ib').setAttribute('aria-label',BD[lg][0]);$('t').textContent=x(when?.tom?'tom':'today');$('u').textContent=state!=='ok'?x(state):`${x('days')[when.d.getDay()]} ${when.d.getDate()}.${when.d.getMonth()+1}. · ${x('upd')} ${when.at}`;
  $('ch').textContent=chg?`${x('inn')} ${chg.at}: ${chg.n}`:'';$('cam').textContent=cur?cur.c.r+' · '+cur.c.n:'';$('ah').textContent=x('all');$('foot').textContent=x('foot');
  $('top').innerHTML=best().map((r,k)=>item(r,k+1)).join('');
  // По топ 3: сите други по оценка, затворените на крај
@@ -197,6 +204,11 @@ $('lgm').onkeydown=e=>{const b=[...$('lgm').children],k=b.indexOf(document.activ
 document.addEventListener('click',e=>{if(!$('lgm').hidden&&!e.target.closest('#lang'))lmenu(false)});
 $('fs').onclick=()=>{const D=document,E=D.documentElement;if(D.fullscreenElement||D.webkitFullscreenElement)(D.exitFullscreen||D.webkitExitFullscreen).call(D);else(E.requestFullscreen||E.webkitRequestFullscreen)?.call(E)};
 $('home').onclick=()=>go(null);
+// #bodovi во адресата го отвора објаснувањето, па може и да се сподели како линк
+const iopen=()=>{if(location.hash==='#bodovi'&&!$('info').open){info();$('info').showModal();$('info').scrollTop=0}};
+$('ib').onclick=e=>{e.preventDefault();history.replaceState(null,'','#bodovi');iopen()};
+$('info').onclick=e=>{if(e.target===$('info')||e.target.closest('#ix'))$('info').close()};
+$('info').onclose=()=>history.replaceState(null,'',location.pathname+location.search);addEventListener('hashchange',iopen);
 document.querySelector('aside').addEventListener('click',e=>{if(e.target.closest('a'))return;const m=e.target.closest('summary');
  if(m){e.preventDefault();const o=m.parentNode.dataset.o;if(open.has(o)){open.delete(o);paint()}else go(o);document.querySelector(`[data-o="${o}"] summary`)?.focus({preventScroll:true});return}
  const b=e.target.closest('button');if(!b)return;
@@ -207,7 +219,7 @@ const moved=async()=>{const my=++lseq,d=Okolu.isDef()?R.map(r=>({km:r.km0,min:r.
  R.forEach((r,k)=>{r.km=Math.round(d[k].km);r.min=Math.round(d[k].min)});if(last){when=null;use(last,new Date())}else paint()};
 Lista.init({lang:lg});
 Okolu.init({lang:lg,onLoc:moved,onTab:i=>{if(i===5)Lista.show()}});
-paint();
+paint();iopen();
 try{const p=JSON.parse(localStorage.getItem('prognoza')),n=new Date();if(p&&Date.now()-p.t<108e5&&day(new Date(p.t))===day(n)&&p.ids===R.map(r=>r.id).join()){use(p.a,n);const t=new Date(p.t);when.at=pad(t.getHours())+':'+pad(t.getMinutes());paint()}}catch(e){}
 load();setInterval(load,900000);
 }</script></body></html>
