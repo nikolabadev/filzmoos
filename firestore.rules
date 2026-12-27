@@ -1,0 +1,27 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{db}/documents {
+    // Шифрата е ID на документ во „listi“. Се создава само рачно, во Firebase конзолата.
+    function postoi(sifra) {
+      return exists(/databases/$(db)/documents/listi/$(sifra));
+    }
+    function dobra(s) {
+      return s.keys().hasOnly(['tekst', 'del', 'ime', 'gotovo', 'kreirano'])
+        && s.keys().hasAll(['tekst', 'del', 'ime', 'gotovo', 'kreirano'])
+        && s.tekst is string && s.tekst.size() > 0 && s.tekst.size() <= 200
+        && s.del in ['kupi', 'napravi']
+        && s.ime is string && s.ime.size() <= 40
+        && s.gotovo is bool
+        && s.kreirano == request.time;
+    }
+    match /listi/{sifra}/stavki/{id} {
+      allow get, delete: if postoi(sifra);
+      allow list: if postoi(sifra) && request.query.limit <= 300;
+      allow create: if postoi(sifra) && id.size() <= 40 && dobra(request.resource.data);
+      allow update: if postoi(sifra)
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['gotovo'])
+        && request.resource.data.gotovo is bool;
+    }
+    // Сè друго е забрането
+  }
+}
