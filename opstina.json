@@ -1,14 +1,6 @@
 {
- "t": "2026-12-26T21:28Z",
+ "t": "2026-12-27T11:08Z",
  "nastani": [
-  {
-   "n": "Stephanus Gottesdienst in der Pfarrkirche Filzmoos",
-   "u": "https://www.filzmoos.salzburg.at/Stephanus_Gottesdienst_in_der_Pfarrkirche_Filzmoos",
-   "od": "2026-12-26",
-   "do": "2026-12-26",
-   "h": "08:15",
-   "m": "Pfarrkirche Filzmoos"
-  },
   {
    "n": "Weihnachtsidylle in der Hofalm",
    "u": "https://www.filzmoos.salzburg.at/Weihnachtsidylle_in_der_Hofalm_1",
@@ -286,6 +278,14 @@
    "u": "https://www.filzmoos.salzburg.at/48_Internationale_Ballonwoche_1",
    "od": "2027-01-27",
    "do": "2027-01-27",
+   "h": "08:30",
+   "m": "Hammerwiese"
+  },
+  {
+   "n": "48. Internationale Ballonwoche",
+   "u": "https://www.filzmoos.salzburg.at/48_Internationale_Ballonwoche_1",
+   "od": "2027-01-28",
+   "do": "2027-01-28",
    "h": "08:30",
    "m": "Hammerwiese"
   }
