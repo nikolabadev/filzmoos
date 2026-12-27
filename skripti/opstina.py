@@ -6,7 +6,7 @@ M = {m: i + 1 for i, m in enumerate("Januar Februar März April Mai Juni Juli Au
 M["Jänner"] = 1
 
 def get(p):
-    r = urllib.request.Request(B + p, headers={"User-Agent": "ski-kameri (github.com/nikolabadev/ski-kameri)"})
+    r = urllib.request.Request(B + p, headers={"User-Agent": "ski-kameri (github.com/nikolabadev/filzmoos)"})
     with urllib.request.urlopen(r, timeout=40) as f:
         return f.read().decode("utf-8", "replace")
 
