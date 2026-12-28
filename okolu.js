@@ -77,7 +77,7 @@ const drive=async pts=>{const est=p=>{const k=crow(loc,p)*1.4;return{km:k,min:k/
  try{const j=await J('https://router.project-osrm.org/table/v1/driving/'+[loc,...pts].map(p=>p.lon.toFixed(5)+','+p.lat.toFixed(5)).join(';')+'?sources=0&annotations=duration,distance');
   return pts.map((p,i)=>j.durations[0][i+1]==null?est(p):{km:j.distances[0][i+1]/1000,min:j.durations[0][i+1]/60})}catch(e){return pts.map(est)}};
 const place=f=>{const p=f.properties,c=f.geometry.coordinates,road=[p.street||(!p.city&&p.name)||p.name,p.housenumber].filter(Boolean).join(' ');return{lat:c[1],lon:c[0],label:[...new Set([road,p.city||p.name].filter(Boolean))].join(', '),city:p.city||p.name||'',zip:p.postcode||'',state:p.state||'',cc:p.countrycode||''}};
-const setLoc=l=>{loc=l;put('lokacija',l);panel=false;res=[];msg='';poi=null;pst='';baths=null;bst='';paint();onLoc(loc);if(tab===1||tab===2)load();if(tab===3)loadBaths()};
+const setLoc=l=>{loc=l;cm=0;put('lokacija',l);panel=false;res=[];msg='';poi=null;pst='';baths=null;bst='';paint();onLoc(loc);if(tab===1||tab===2)load();if(tab===3)loadBaths()};
 
 // Рачно проверени места што во OpenStreetMap недостигаат или немаат часови
 const FIX=[{k:'shop',n:'MPREIS',lat:47.43249,lon:13.52306,h:'Mo-Fr 07:30-19:00; Sa 07:30-18:00; Su 09:00-13:00',tel:'+43 50 321928752'},
@@ -176,11 +176,22 @@ const village=()=>{let h=`<h2>${x('waste')}</h2>`+trash();if(!local())return h;c
  if(ob?.tabla?.length)h+=`<h2>${x('board')}</h2>`+ob.tabla.map(e=>item(e.n,e.u,gt(e.u))).join('');
  return h+(news||ob?`<p class="s ft">${x('osrc')}</p>`:'')};
 const D=s=>{const[y,m,d]=s.split('-');return new Date(+y,m-1,+d)};
-const trash=()=>{const now=iso(new Date()),n=s=>Math.round((D(s)-day0(new Date()))/DAY),big=(k,s)=>{const d=D(s);return`<div class="tr"><span class="s">${x(k)}</span><strong>${x('days')[d.getDay()]} ${dd(d)}</strong><span>${x('ind')(n(s))}</span></div>`};
- if(loc.zip==='5532'||loc.city==='Filzmoos'){const nx=k=>PLAN[k].filter(s=>s>=now),r=nx('rest');
-  return(r.length?`<div class="first">${big('rest',r[0])}<p class="s">${x('out')}</p></div>${nx('bio')[0]?big('bio',nx('bio')[0]):''}${nx('yellow')[0]?big('yellow',nx('yellow')[0]):''}<h2>${x('next')} · Restmüll</h2><ul>${r.slice(1,4).map(s=>`<li>${x('days')[D(s).getDay()]} ${dd(D(s))}</li>`).join('')}</ul>`:`<p>${x('nodate')}</p>`)+`<p class="ft"><a href="https://www.filzmoos.salzburg.at/Muellabfuhrkalender" target="_blank" rel="noopener">${x('src')}</a></p>`}
+// Календар за ѓубре: ev = {rest:[датуми],bio:[…],yellow:[…]}, cm = колку месеци напред се гледа
+let cm=0;const CAP=z=>z.charAt(0).toUpperCase()+z.slice(1),LOC={en:'en-GB',sk:'sk-SK',de:'de-AT',nl:'nl-NL'};
+const MKM=['јануари','февруари','март','април','мај','јуни','јули','август','септември','октомври','ноември','декември'],mon=d=>CAP(lg==='mk'?MKM[d.getMonth()]:d.toLocaleDateString(LOC[lg],{month:'long'}));
+const bins=ev=>{const now=iso(new Date()),n=q=>Math.round((D(q)-day0(new Date()))/DAY);
+ return`<div class="bins">${Object.entries(ev).map(([k,a])=>[k,a.find(q=>q>=now)]).filter(q=>q[1]).sort((a,b)=>a[1]<b[1]?-1:1).map(([k,q])=>`<div class="bin b-${k}"><i aria-hidden="true"></i><span><span class="s">${x(k)}</span><strong>${x('days')[D(q).getDay()]} ${dd(D(q))}</strong></span><b>${x('ind')(n(q))}</b></div>`).join('')}</div>`};
+const cal=(ev,max)=>{const t0=new Date(),now=iso(t0);cm=Math.max(0,Math.min(cm,max));const m=new Date(t0.getFullYear(),t0.getMonth()+cm,1),st=plus(m,-((m.getDay()+6)%7)),rows=Math.ceil(((m.getDay()+6)%7+new Date(m.getFullYear(),m.getMonth()+1,0).getDate())/7);
+ const nm=mon(m)+' '+m.getFullYear(),arr=(id,off,p)=>{const y=new Date(t0.getFullYear(),t0.getMonth()+cm+off,1);return`<button id="${id}" ${off<0?cm<=0?'disabled':'':cm>=max?'disabled':''} aria-label="${mon(y)} ${y.getFullYear()}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="${p}"/></svg></button>`};
+ let h=`<div class="cal" role="group" aria-label="${x('next')}"><div class="ch">${arr('cprev',-1,'M15.5 4 7 12l8.500 8 1.500-1.700L10.200 12 17 5.700z')}<strong aria-live="polite">${nm}</strong>${arr('cnext',1,'M8.500 4 17 12l-8.500 8L7 18.300 13.800 12 7 5.700z')}</div><table><thead><tr>${[1,2,3,4,5,6,0].map(d=>`<th scope="col" abbr="${x('days')[d]}">${x('days')[d].slice(0,2)}</th>`).join('')}</tr></thead><tbody>`;
+ for(let r=0;r<rows;r++){h+='<tr>';for(let c=0;c<7;c++){const d=plus(st,r*7+c),q=iso(d),k=Object.keys(ev).filter(z=>ev[z].includes(q)),cl=[d.getMonth()!==m.getMonth()?'o':'',q<now?'p':'',q===now?'n':'',k.length?'h':''].filter(Boolean).join(' ');
+   h+=`<td class="${cl}"${q===now?' aria-current="date"':''}>${k.length?`<span style="background:${k.length>1?`linear-gradient(135deg,${k.map((z,i)=>`var(--${z}) ${i*100/k.length}% ${(i+1)*100/k.length}%`).join(',')})`:`var(--${k[0]})`}" title="${k.map(z=>x(z)).join(', ')}">${d.getDate()}<em>${k.map(z=>x(z)).join(', ')}</em></span>`:`<span>${d.getDate()}</span>`}</td>`}h+='</tr>'}
+ return h+`</tbody></table></div>`};
+const trash=()=>{const now=iso(new Date()),y=new Date();
+ if(loc.zip==='5532'||loc.city==='Filzmoos'){const left=Object.values(PLAN).flat().filter(q=>q>=now).sort(),last=left.at(-1);
+  return(last?`${bins(PLAN)}<p class="s">${x('out')}</p>${cal(PLAN,(D(last).getFullYear()-y.getFullYear())*12+D(last).getMonth()-y.getMonth())}`:`<p>${x('nodate')}</p>`)+`<p class="ft"><a href="https://www.filzmoos.salzburg.at/Muellabfuhrkalender" target="_blank" rel="noopener">${x('src')}</a></p>`}
  const key='gjubre:'+(loc.zip||loc.city),o=get(key,null),city=esc(loc.city||loc.label);let h='';
- if(o&&/^\d{4}-\d\d-\d\d$/.test(o.d)&&+o.w>0){const L2=[];for(let d=D(o.d);L2.length<5;d=plus(d,7*o.w))if(iso(d)>=now)L2.push(iso(d));h=`<div class="first">${big('rest',L2[0])}<p class="s">${x('yours')}</p></div><ul>${L2.slice(1).map(s=>`<li>${x('days')[D(s).getDay()]} ${dd(D(s))}</li>`).join('')}</ul>`}else h=`<p>${x('own')(city)}</p>`;
+ if(o&&/^\d{4}-\d\d-\d\d$/.test(o.d)&&+o.w>0){const a=[],end=iso(new Date(y.getFullYear(),y.getMonth()+7,1));for(let d=D(o.d);iso(d)<end||a.length<2;d=plus(d,7*o.w))a.push(iso(d));h=`${bins({rest:a})}<p class="s">${x('yours')}</p>${cal({rest:a},5)}`}else h=`<p>${x('own')(city)}</p>`;
  return h+`<form id="own"><label class="s" for="od">${x('date')}</label><input id="od" type="date" value="${esc(o?.d||'')}" required><label class="s" for="ow">${x('every')}</label><select id="ow">${[1,2,3,4,6,8].map(w=>`<option ${w===+(o?.w||2)?'selected':''}>${w}</option>`).join('')}</select><button class="btn">${x('save')}</button></form><p class="ft"><a href="https://www.google.com/search?q=${encodeURIComponent('Müllabfuhr Termine Restmüll '+(loc.city||loc.label))}" target="_blank" rel="noopener">${x('look')}</a></p>`};
 
 const paint=()=>{const f=document.activeElement?.id;if(f==='tm'||f==='q'&&panel&&$('q'))if(!paint.force)return void(paint.late=true);
@@ -198,6 +209,7 @@ document.addEventListener('click',async e=>{const b=e.target.closest('button');i
  if(b.dataset.tab)go(+b.dataset.tab);else if(b.id==='lbtn'){panel=!panel;msg='';res=[];force()}
  else if(b.dataset.hit)setLoc(res[+b.dataset.hit]);else if(b.id==='ldef')setLoc(DEF);else if(b.id==='again')load();else if(b.id==='again2')loadBaths();
  else if(b.id==='tnow'){t=null;force()}
+ else if(b.id==='cprev'||b.id==='cnext'){cm+=b.id==='cnext'?1:-1;force();const z=$(b.id);if(z?.disabled)$(b.id==='cnext'?'cprev':'cnext')?.focus({preventScroll:true})}
  else if(b.id==='gps'){msg=x('wait');force();if(!navigator.geolocation){msg=x('gpserr');return force()}
   navigator.geolocation.getCurrentPosition(async p=>{const c={lat:p.coords.latitude,lon:p.coords.longitude};let l={...c,label:x('gps'),city:'',zip:'',state:'',cc:''};
    try{const j=await J(`https://photon.komoot.io/reverse?lang=de&lat=${c.lat.toFixed(5)}&lon=${c.lon.toFixed(5)}`);if(j.features[0]){const q=place(j.features[0]);l={...q,...c,label:q.city||q.label}}}catch(z){}setLoc(l)},()=>{msg=x('gpserr');force()},{timeout:15000,maximumAge:3e5})}});
