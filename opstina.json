@@ -1,20 +1,12 @@
 {
- "t": "2026-12-27T18:52Z",
+ "t": "2026-12-28T13:00Z",
  "nastani": [
-  {
-   "n": "Weihnachtsidylle in der Hofalm",
-   "u": "https://www.filzmoos.salzburg.at/Weihnachtsidylle_in_der_Hofalm_1",
-   "od": "",
-   "do": "2026-12-27",
-   "h": "",
-   "m": "Unterhof- und Oberhofalm"
-  },
   {
    "n": "Langlauf Workshop",
    "u": "https://www.filzmoos.salzburg.at/Langlauf_Workshop",
-   "od": "2026-12-28",
+   "od": "",
    "do": "2026-12-28",
-   "h": "14:15",
+   "h": "",
    "m": "Langlaufloipe"
   },
   {
@@ -288,6 +280,14 @@
    "do": "2027-01-28",
    "h": "08:30",
    "m": "Hammerwiese"
+  },
+  {
+   "n": "Fotoausstellung BERGE IM LICHT",
+   "u": "https://www.filzmoos.salzburg.at/Fotoausstellung_BERGE_IM_LICHT_2",
+   "od": "2027-01-28",
+   "do": "2027-01-28",
+   "h": "10:00 - 16:00",
+   "m": "Freizeitpark"
   }
  ],
  "tabla": [
