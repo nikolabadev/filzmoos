@@ -1,5 +1,5 @@
 {
- "t": "2026-12-28T23:49Z",
+ "t": "2026-12-29T12:27Z",
  "nastani": [
   {
    "n": "Filzmooser Perchtenlauf",
@@ -18,12 +18,28 @@
    "m": "Sonnenseite Filzmoos"
   },
   {
+   "n": "Fackellauf der Skilehrer",
+   "u": "https://www.filzmoos.salzburg.at/Fackellauf_der_Skilehrer_3",
+   "od": "2026-12-31",
+   "do": "2026-12-31",
+   "h": "18:00",
+   "m": "Papagenobahn"
+  },
+  {
    "n": "Jahresabschlussgottesdienst in der Kirche",
    "u": "https://www.filzmoos.salzburg.at/Jahresabschlussgottesdienst_in_der_Kirche",
    "od": "2026-12-31",
    "do": "2026-12-31",
    "h": "19:00",
    "m": "Pfarrkirche"
+  },
+  {
+   "n": "Großes Silvester Feuerwerk",
+   "u": "https://www.filzmoos.salzburg.at/Grosses_Silvester_Feuerwerk",
+   "od": "2027-01-01",
+   "do": "2027-01-01",
+   "h": "00:15",
+   "m": "Papagenobahn"
   },
   {
    "n": "Neujahrs Gottesdienst in der Pfarrkirche",
@@ -272,22 +288,6 @@
    "do": "2027-01-28",
    "h": "10:00 - 16:00",
    "m": "Freizeitpark"
-  },
-  {
-   "n": "48. Internationale Ballonwoche",
-   "u": "https://www.filzmoos.salzburg.at/48_Internationale_Ballonwoche_1",
-   "od": "2027-01-29",
-   "do": "2027-01-29",
-   "h": "08:30",
-   "m": "Hammerwiese"
-  },
-  {
-   "n": "48. Internationale Ballonwoche",
-   "u": "https://www.filzmoos.salzburg.at/48_Internationale_Ballonwoche_1",
-   "od": "2027-01-30",
-   "do": "2027-01-30",
-   "h": "08:30",
-   "m": "Hammerwiese"
   }
  ],
  "tabla": [
