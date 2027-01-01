@@ -1,30 +1,6 @@
 {
- "t": "2026-12-31T20:55Z",
+ "t": "2027-01-01T12:45Z",
  "nastani": [
-  {
-   "n": "Yoga in der Sonnenseite",
-   "u": "https://www.filzmoos.salzburg.at/Vinyasa_Yin_Yoga_in_der_Sonnenseite",
-   "od": "",
-   "do": "2026-12-31",
-   "h": "",
-   "m": "Sonnenseite Filzmoos"
-  },
-  {
-   "n": "Fackellauf der Skilehrer",
-   "u": "https://www.filzmoos.salzburg.at/Fackellauf_der_Skilehrer_3",
-   "od": "2026-12-31",
-   "do": "2026-12-31",
-   "h": "18:00",
-   "m": "Papagenobahn"
-  },
-  {
-   "n": "Jahresabschlussgottesdienst in der Kirche",
-   "u": "https://www.filzmoos.salzburg.at/Jahresabschlussgottesdienst_in_der_Kirche",
-   "od": "2026-12-31",
-   "do": "2026-12-31",
-   "h": "19:00",
-   "m": "Pfarrkirche"
-  },
   {
    "n": "Großes Silvester Feuerwerk",
    "u": "https://www.filzmoos.salzburg.at/Grosses_Silvester_Feuerwerk",
@@ -288,28 +264,52 @@
    "do": "2027-01-29",
    "h": "08:30",
    "m": "Hammerwiese"
+  },
+  {
+   "n": "48. Internationale Ballonwoche",
+   "u": "https://www.filzmoos.salzburg.at/48_Internationale_Ballonwoche_1",
+   "od": "2027-01-30",
+   "do": "2027-01-30",
+   "h": "08:30",
+   "m": "Hammerwiese"
+  },
+  {
+   "n": "Langlauf Workshop",
+   "u": "https://www.filzmoos.salzburg.at/Langlauf_Workshop",
+   "od": "2027-02-01",
+   "do": "2027-02-01",
+   "h": "14:15",
+   "m": "Langlaufloipe"
+  },
+  {
+   "n": "Gottesdienst zu Maria Lichtmess",
+   "u": "https://www.filzmoos.salzburg.at/Gottesdienst_zu_Maria_Lichtmess",
+   "od": "2027-02-02",
+   "do": "2027-02-02",
+   "h": "09:00 - 09:45",
+   "m": "Pfarrkirche Filzmoos"
   }
  ],
  "tabla": [
-  {
-   "n": "Kundmachung Voranschlag u. Haushaltsbeschluss 2027",
-   "u": "https://www.filzmoos.salzburg.at/Kundmachung_Voranschlag_u_Haushaltsbeschluss_2027"
-  },
-  {
-   "n": "Kommunalinvestitionsgesetz 2023 (KIG 2023) - Bericht über die Verwendung der Mittel",
-   "u": "https://www.filzmoos.salzburg.at/Kommunalinvestitionsgesetz_2023_KIG_2023_-_Bericht_ueber_die_Verwendung_der_Mittel_1"
-  },
   {
    "n": "Kundmachung Seniorenheimtarife ab 01.01.2027",
    "u": "https://www.filzmoos.salzburg.at/Kundmachung_Seniorenheimtarife_ab_01_01_2027"
   },
   {
-   "n": "Kundmachung Tarife Seniorenheim Altenmarkt ab 01.08.2026",
-   "u": "https://www.filzmoos.salzburg.at/Kundmachung_Tarife_Seniorenheim_Altenmarkt_ab_01_08_2026_1"
-  },
-  {
    "n": "Verordnung Parkraumbewirtschaftung ab 01.05.2026",
    "u": "https://www.filzmoos.salzburg.at/Verordnung_Parkraumbewirtschaftung_ab_01_05_2026"
+  },
+  {
+   "n": "Verordnung: Apotheken Öffnungszeiten und Notfallbereitschaftsdienst",
+   "u": "https://www.filzmoos.salzburg.at/Verordnung_Apotheken_Oeffnungszeiten_und_Notfallbereitschaftsdienst"
+  },
+  {
+   "n": "Verordnung Bauverbotszeiten",
+   "u": "https://www.filzmoos.salzburg.at/Verordnung_Bauverbotszeiten"
+  },
+  {
+   "n": "Verordnung Zweitwohnsitzabgabe",
+   "u": "https://www.filzmoos.salzburg.at/Verordnung_Zweitwohnsitzabgabe_1"
   }
  ]
 }
