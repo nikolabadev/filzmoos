@@ -1,22 +1,6 @@
 {
- "t": "2027-01-01T21:20Z",
+ "t": "2027-01-02T11:25Z",
  "nastani": [
-  {
-   "n": "Großes Silvester Feuerwerk",
-   "u": "https://www.filzmoos.salzburg.at/Grosses_Silvester_Feuerwerk",
-   "od": "2027-01-01",
-   "do": "2027-01-01",
-   "h": "00:15",
-   "m": "Papagenobahn"
-  },
-  {
-   "n": "Neujahrs Gottesdienst in der Pfarrkirche",
-   "u": "https://www.filzmoos.salzburg.at/Neujahrs_Gottesdienst_in_der_Pfarrkirche_1",
-   "od": "2027-01-01",
-   "do": "2027-01-01",
-   "h": "08:15 - 09:00",
-   "m": "Pfarrkirche"
-  },
   {
    "n": "Gottesdienst in der Pfarrkirche Filzmoos",
    "u": "https://www.filzmoos.salzburg.at/Gottesdienst_in_der_Pfarrkirche_Filzmoos",
@@ -288,6 +272,22 @@
    "do": "2027-02-02",
    "h": "09:00 - 09:45",
    "m": "Pfarrkirche Filzmoos"
+  },
+  {
+   "n": "Yoga in der Sonnenseite",
+   "u": "https://www.filzmoos.salzburg.at/Vinyasa_Yin_Yoga_in_der_Sonnenseite",
+   "od": "2027-02-02",
+   "do": "2027-02-02",
+   "h": "18:00",
+   "m": "Sonnenseite Filzmoos"
+  },
+  {
+   "n": "Fest im Schnee",
+   "u": "https://www.filzmoos.salzburg.at/Fest_im_Schnee_3",
+   "od": "2027-02-02",
+   "do": "2027-02-02",
+   "h": "20:00",
+   "m": "Zielhang Papageno Gondelbahn"
   }
  ],
  "tabla": [
